@@ -1122,7 +1122,7 @@ input[type='range'] {
 
 .calc-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 16px;
   margin-bottom: 20px;
 }
@@ -1440,7 +1440,7 @@ dialog.lightbox::backdrop {
     border-top: 1px solid var(--border-dark);
   }
   .calc-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -1459,7 +1459,8 @@ dialog.lightbox::backdrop {
     height: 310px;
   }
   .dxf-buttons-grid,
-  .slicer-specs {
+  .slicer-specs,
+  .calc-grid {
     grid-template-columns: 1fr;
   }
   .sim-canvas-wrap {

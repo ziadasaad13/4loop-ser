@@ -39,14 +39,14 @@
       desc: 'غطاء/حامل منزلق لبلي 608ZZ يركب في نهاية البكرة الحرة ويستقبل دفعة مسمار الشد M5 لتوزيع الضغط بالتساوي.',
     },
     pusherArm: {
-      filename: 'Servo2_Pusher_Arm_170mm.stl',
-      title: 'ذراع دفع سيرفو 2 (طول 170 مم) + قاعدة فوم',
-      dims: '170 × 20 × 4 مم',
+      filename: 'Servo2_Pusher_Arm_220mm.stl',
+      title: 'ذراع دفع سيرفو 2 (طول 220 مم) + قاعدة فوم',
+      dims: '220 × 20 × 4 مم (يناسب عرض السير 25 سم)',
       material: 'PLA+ خفيف الوزن',
       infill: '25%',
       layer: '0.20 مم',
       supports: 'بدون دعامات',
-      desc: 'ذراع خفيف لسيرفو 2 بطول 170 مم (17 سم) مع رأس عريض للصق طبقة الفوم الرفيعة لمنع الانزلاق العنيف على الصينية.',
+      desc: 'ذراع خفيف لسيرفو 2 بطول 220 مم (22 سم) ليغطي عرض السير 25 سم مع رأس عريض للصق الفوم لمنع الانزلاق العنيف.',
     },
   };
 
@@ -110,17 +110,17 @@
       return geo;
     }
 
-    // pusherArm (170mm x 20mm x 4mm with wider tip)
+    // pusherArm (220mm x 20mm x 4mm with wider foam tip for 25cm wide conveyor)
     const s = new THREE.Shape();
-    s.moveTo(-85, -8);
-    s.lineTo(65, -8);
-    s.lineTo(85, -13);
-    s.lineTo(85, 13);
-    s.lineTo(65, 8);
-    s.lineTo(-85, 8);
+    s.moveTo(-110, -8);
+    s.lineTo(88, -8);
+    s.lineTo(110, -14);
+    s.lineTo(110, 14);
+    s.lineTo(88, 8);
+    s.lineTo(-110, 8);
     s.closePath();
     const centerHole = new THREE.Path();
-    centerHole.absarc(-75, 0, 2.0, 0, Math.PI * 2, true);
+    centerHole.absarc(-98, 0, 2.0, 0, Math.PI * 2, true);
     s.holes.push(centerHole);
     const geo = new THREE.ExtrudeGeometry(s, { depth: 4, bevelEnabled: false, curveSegments: 24 });
     geo.rotateX(-Math.PI / 2);
@@ -182,14 +182,14 @@
   function generateDXF(dxfKey) {
     let ents = '';
     if (dxfKey === 'conv1' || dxfKey === 'conv2') {
-      const L = dxfKey === 'conv1' ? 350 : 450;
-      const H = dxfKey === 'conv1' ? 95 : 91; // 80+15 or 76+15
-      const rollerY = dxfKey === 'conv1' ? 60 : 56;
+      const L = dxfKey === 'conv1' ? 500 : 600;
+      const H = dxfKey === 'conv1' ? 165 : 161; // 150+15 or 146+15
+      const rollerY = dxfKey === 'conv1' ? 130 : 126;
       ents += dxfRect(0, 0, L, H, 'CUT_OUTER');
       // Drive hole Ø22mm (r=11)
-      ents += dxfCircle(30, rollerY, 11, 'CUT_INNER');
-      // Idler 15mm travel oval slot (center x=L-30, r=11, halfSpan=7.5)
-      const ix = L - 30;
+      ents += dxfCircle(32, rollerY, 11, 'CUT_INNER');
+      // Idler 15mm travel oval slot (center x=L-32, r=11, halfSpan=7.5)
+      const ix = L - 32;
       ents += dxfLine(ix - 7.5, rollerY - 11, ix + 7.5, rollerY - 11, 'CUT_INNER');
       ents += dxfLine(ix - 7.5, rollerY + 11, ix + 7.5, rollerY + 11, 'CUT_INNER');
       ents += dxfArc(ix + 7.5, rollerY, 11, 270, 90, 'CUT_INNER');

@@ -53,8 +53,8 @@
         {
           id: 'pvc',
           name: 'ماسورة PVC ضغط عالي 1.25 بوصة',
-          spec: 'قطر خارجي ~4.0 سم × طول مقصوص 12.2 سم',
-          role: 'الأسطوانة التي يلتف حولها الحزام المطاطي.',
+          spec: 'قطر خارجي ~4.0 سم × طول مقصوص 23.2 سم',
+          role: 'الأسطوانة العريضة التي يلتف حولها الحزام المطاطي بعرض 23 سم.',
         },
         {
           id: 'discs',
@@ -65,7 +65,7 @@
         {
           id: 'shaft',
           name: 'سيخ حديد مبروم صلب 8 مم',
-          spec: 'طول 18 سم أملس بدون اعوجاج',
+          spec: 'طول 29 سم أملس بدون اعوجاج',
           role: 'المحور الذي ينقل العزم من الكابلنج ويدور داخل البلي.',
         },
         {
@@ -76,9 +76,9 @@
         },
       ],
       installSteps: [
-        'قص ماسورة PVC مقاس 1.25 بوصة بطول 12.2 سم بدقة وبحواف متعامدة.',
+        'قص ماسورة PVC مقاس 1.25 بوصة بطول 23.2 سم بدقة وبحواف متعامدة.',
         'اكبس الفلانشتين الداخليتين في طرفي الماسورة وثبّتهما بنقط إيبوكسي.',
-        'أدخل العمود الـ 8 مم عبر الفلانشتين، واترك بروزاً متساوياً من الجانبين، ثم ثبّته بالإيبوكسي القوي مع فحص الاستقامة أثناء الدوران.',
+        'أدخل العمود الـ 8 مم (29 سم) عبر الفلانشتين، واترك بروزاً متساوياً من الجانبين، ثم ثبّته بالإيبوكسي القوي مع فحص الاستقامة أثناء الدوران.',
         'اكبس البلي 608ZZ في فتحات الـ 22 مم في اللوحين الجانبيين، وأدخل طرفي العمود، ثم ركّب مسمارَي الشد M5 عند البكرة الحرة.',
       ],
     },
@@ -127,25 +127,25 @@
         {
           id: 'plates',
           name: 'لوحان جانبيان ليزر 5 مم',
-          spec: 'طول 350 مم (السير 1) أو 450 مم (السير 2) × ارتفاع 95 مم',
-          role: 'يحملان البكرات + حواف جانبية مدمجة 1.5 سم لمنع سقوط العلبة.',
+          spec: 'طول 500×165 مم (السير 1) أو 600×161 مم (السير 2)',
+          role: 'يرتفعان 15 سم فوق القاعدة + حواف جانبية مدمجة 1.5 سم لمنع سقوط العلبة.',
         },
         {
           id: 'bed',
           name: 'لوح الدعم الأفقي (Support Bed)',
-          spec: 'يركب أسفل سطح الحزام بـ 1 مم عبر فتحات 5×20 مم',
-          role: 'يمنع ترخيم الحزام وهبوطه عند وضع علب الدواء الثقيلة.',
+          spec: 'عرض 23 سم يركب أسفل سطح الحزام بـ 1 مم عبر فتحات 5×20 مم',
+          role: 'يمنع ترخيم الحزام العريض وهبوطه عند وضع علب الدواء.',
         },
         {
           id: 'rollers',
           name: 'بكرة القيادة + بكرة الشدّ بمجرى 15 مم',
-          spec: 'قطر ~4.0 سم بين اللوحين الجانبيين',
+          spec: 'قطر ~4.0 سم × طول 23.2 سم بين اللوحين الجانبيين',
           role: 'تدوير الحزام وضبط شدّه وتوسيطه بمسمار M5.',
         },
         {
           id: 'belt',
           name: 'حزام سير مطاطي أسود مط',
-          spec: 'عرض 12 سم × سمك 1.5–2 مم (محيط 75–80 أو 95–100 سم)',
+          spec: 'عرض 23 سم × سمك 1.5–2 مم (محيط ~105 أو ~125 سم)',
           role: 'السطح الناقل غير اللامع لعزل العلبة في كاميرا الرؤية الحاسوبية.',
         },
       ],
@@ -190,7 +190,44 @@
         'اشطف حافة قطعة الأكريليك الـ 1.5 مم بزاوية مائلة ناعمة بالمبرد أو الصنفرة.',
         'ثبّت شفة الانزلاق 1 عند مخرج السير 1 بحيث تبدأ مماسة لأعلى نقطة في البكرة وتنتهي قبل الصينية بـ 1–2 مم.',
         'ثبّت شفة الانزلاق 2 بنفس الطريقة عند مدخل السير 2 مع الحفاظ على التدرج (-2 مم في كل خطوة).',
-        'ركّب الزحليقتين الخضراء والحمراء بنهاية السير 2، واضبط زاوية بوابة سيرفو 3 لتغلق مسار وتفتح الآخر.',
+        'ركّب الزحليقتين الخضراء والحمراء بنهاية السير 2 (من 24.6 إلى 10.0 سم)، واضبط زاوية بوابة سيرفو 3 لتغلق مسار وتفتح الآخر.',
+      ],
+    },
+    electronics: {
+      title: 'وحدة الكهرباء والتحكم داخل القاعدة (12V PSU + Buck 5V + L298N + Arduino)',
+      summary:
+        'توضع بالكامل داخل القاعدة السفلية المغلقة (140×55×10 سم) مع عزل خط السيرفوهات عن الأردوينو وتوحيد الأرضي المشترك.',
+      subParts: [
+        {
+          id: 'psu',
+          name: 'باور سبلاي 12V / 5A–10A (SMPS)',
+          spec: 'تغذية رئيسية للموتورين وخط الـ LED ومحوّل الجهد',
+          role: 'يوفر تياراً ثابتاً عالي الكفاءة بدون هبوط جهد أثناء التشغيل.',
+        },
+        {
+          id: 'buck',
+          name: 'محوّل Buck Converter (5V–6V / 5A)',
+          spec: 'XL4015 بمشتت ألومنيوم وملف نحاسي',
+          role: 'يغذي السيرفوهات الـ 3 بتيار يصل إلى 5A لحماية بنّة الأردوينو.',
+        },
+        {
+          id: 'driver',
+          name: 'درايفر L298N ثنائي القناة',
+          spec: 'قناتان للموتورين GB37-520 مع تحكم PWM',
+          role: 'يدير سرعة السيرين (10–15 سم/ث) ويوقفهما فوراً أمام السيرفو.',
+        },
+        {
+          id: 'mcu',
+          name: 'Arduino Uno / Mega + Common GND Busbar',
+          spec: 'يتصل بالكاميرا والذكاء الاصطناعي عبر USB',
+          role: 'يصدر إشارات التحكم للسيرفوهات والمواتير مع توحيد الأرضي.',
+        },
+      ],
+      installSteps: [
+        'ثبّت باور سبلاي 12V ومحوّل الـ Buck ودرايفر L298N والأردوينو على قواعد عازلة داخل القاعدة (140×55×10 سم).',
+        'اضبط خرج الـ Buck Converter على 5.5V بالأفوميتر قبل توصيل أي سيرفو.',
+        'وصّل الـ +12V لدخل L298N ودخل الـ Buck، ووصّل خرج الـ Buck (5.5V) مباشرة لخطوط الطاقة الحمراء للسيرفوهات الـ 3.',
+        'اربط الأرضي (GND) للباور سبلاي، والـ Buck، وL298N، والأردوينو في روزتة Common GND واحدة لضمان استقرار الإشارة.',
       ],
     },
   };
@@ -523,6 +560,51 @@
       });
     }
 
+    function buildElectronicsPart() {
+      // 1. 12V SMPS Power Supply
+      const psuGrp = new THREE.Group();
+      psuGrp.position.set(-3.8, 0, -0.8);
+      const psuBox = new THREE.Mesh(new THREE.BoxGeometry(3.4, 1.4, 2.2), mats.gearbox);
+      const psuTerm = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.5, 1.8), mats.green);
+      psuTerm.position.set(1.8, -0.2, 0);
+      psuGrp.add(psuBox, psuTerm);
+      registerNode('psu', psuGrp, new THREE.Vector3(-2.5, 1.5, 0));
+
+      // 2. Buck Converter 5V/5A
+      const buckGrp = new THREE.Group();
+      buckGrp.position.set(-0.2, 0, -1.2);
+      const bPcb = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.25, 1.4), mats.coupler);
+      const bCoil = new THREE.Mesh(new THREE.TorusGeometry(0.35, 0.14, 10, 20).rotateX(Math.PI / 2), mats.brass);
+      bCoil.position.set(-0.4, 0.35, 0);
+      const bSink = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.6, 0.7), mats.gearbox);
+      bSink.position.set(0.5, 0.4, 0);
+      buckGrp.add(bPcb, bCoil, bSink);
+      registerNode('buck', buckGrp, new THREE.Vector3(0, 2.2, -1.5));
+
+      // 3. L298N Motor Driver
+      const drvGrp = new THREE.Group();
+      drvGrp.position.set(2.8, 0, -1.0);
+      const dPcb = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.25, 1.8), mats.red);
+      const dSink = new THREE.Mesh(new THREE.BoxGeometry(1.0, 0.9, 0.6), mats.servo);
+      dSink.position.set(0, 0.55, -0.4);
+      drvGrp.add(dPcb, dSink);
+      registerNode('driver', drvGrp, new THREE.Vector3(2.0, 1.8, 0));
+
+      // 4. Arduino + Common GND Busbar
+      const mcuGrp = new THREE.Group();
+      mcuGrp.position.set(1.2, 0, 2.0);
+      const aPcb = new THREE.Mesh(new THREE.BoxGeometry(3.0, 0.25, 1.8), mats.green);
+      const aUsb = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.45, 0.55), mats.gearbox);
+      aUsb.position.set(-1.3, 0.35, -0.4);
+      const bus = new THREE.Mesh(new THREE.BoxGeometry(3.6, 0.45, 0.7), mats.servo);
+      bus.position.set(-2.2, 0.1, 1.2);
+      mcuGrp.add(aPcb, aUsb, bus);
+      registerNode('mcu', mcuGrp, new THREE.Vector3(0, -1.5, 2.5));
+
+      camera.position.set(7.0, 6.8, 10.5);
+      controls.target.set(0, 0.2, 0);
+    }
+
     function loadPart(key) {
       activeKey = PARTS_CATALOG[key] ? key : 'servo';
       highlightedSubId = null;
@@ -531,6 +613,7 @@
       else if (activeKey === 'roller') buildRollerPart();
       else if (activeKey === 'motor') buildMotorPart();
       else if (activeKey === 'conveyor') buildConveyorPart();
+      else if (activeKey === 'electronics') buildElectronicsPart();
       else buildTransitionPart();
       applyExplodeAndHighlight();
       controls.update();
