@@ -1378,6 +1378,134 @@ dialog.lightbox::backdrop {
   gap: 10px;
 }
 
+/* ---------- Master Architecture & 4 Teams Matrix ---------- */
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.pillar-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.pillar-card ul {
+  margin: 10px 0 0;
+  padding-inline-start: 18px;
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+}
+
+.pillar-card li + li {
+  margin-top: 6px;
+}
+
+.teams-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.team-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-top: 5px solid var(--accent-primary);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.team-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.team-header h3 {
+  margin: 0;
+  font-size: 1.12rem;
+}
+
+.team-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.team-box {
+  background: var(--bg-page);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  font-size: 0.88rem;
+}
+
+.team-box strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--text-primary);
+}
+
+.team-tools-list {
+  margin: 0;
+  padding-inline-start: 18px;
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+}
+
+.team-tools-list li + li {
+  margin-top: 4px;
+}
+
+.safety-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 26px;
+}
+
+.safety-card {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: var(--radius-md);
+  padding: 16px;
+  color: #7f1d1d;
+}
+
+.safety-card h3 {
+  margin: 0 0 6px;
+  font-size: 0.98rem;
+}
+
+.safety-card p {
+  margin: 0;
+  font-size: 0.88rem;
+}
+
+@media (max-width: 1024px) {
+  .pillars-grid,
+  .teams-grid,
+  .safety-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .team-split {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ---------- Footer ---------- */
 .site-footer {
   background: var(--bg-dark);

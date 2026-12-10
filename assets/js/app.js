@@ -733,4 +733,77 @@
       )
       .join('');
   }
+
+  // ---------- 11. Master Architecture, 4 Teams Tasks & Tools, Safety Rules ----------
+  const pillarsEl = document.getElementById('pillars-grid');
+  const teamsEl = document.getElementById('teams-grid');
+  const safetyEl = document.getElementById('safety-grid');
+  const arch = DATA.masterArchitecture;
+
+  if (arch) {
+    if (pillarsEl) {
+      pillarsEl.innerHTML = arch.hardwarePillars
+        .map(
+          (p) => `
+        <article class="pillar-card">
+          <span class="section-eyebrow" style="margin-bottom:6px;">${p.badge}</span>
+          <h3 style="margin:0 0 6px;font-size:1.02rem;">${p.title}</h3>
+          <ul>${p.points.map((pt) => `<li>${pt}</li>`).join('')}</ul>
+        </article>`
+        )
+        .join('');
+    }
+
+    function renderTeams(filterKey) {
+      if (!teamsEl) return;
+      const list = filterKey === 'all' ? arch.teams : arch.teams.filter((t) => t.id === filterKey);
+      teamsEl.innerHTML = list
+        .map(
+          (t) => `
+        <article class="team-card" style="border-top-color:${t.color};">
+          <div class="team-header">
+            <h3>${t.name}</h3>
+            <span class="badge badge-blue" style="color:var(--accent-primary);background:var(--accent-soft);border-color:#bae6fd;">${t.roleTitle}</span>
+          </div>
+          <div class="team-split">
+            <div class="team-box">
+              <strong>مهام الهاردوير (Hardware)</strong>
+              <span>${t.hardware}</span>
+            </div>
+            <div class="team-box">
+              <strong>مهام السوفت وير والـ AI</strong>
+              <span>${t.software}</span>
+            </div>
+          </div>
+          <div>
+            <strong style="display:block;margin-bottom:6px;font-size:0.88rem;">أدوات ومكونات هذا التيم:</strong>
+            <ul class="team-tools-list">${t.tools.map((tl) => `<li>${tl}</li>`).join('')}</ul>
+          </div>
+        </article>`
+        )
+        .join('');
+    }
+
+    renderTeams('all');
+
+    document.querySelectorAll('[data-team-filter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-team-filter]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderTeams(btn.dataset.teamFilter);
+      });
+    });
+
+    if (safetyEl) {
+      safetyEl.innerHTML = arch.safetyRules
+        .map(
+          (sr) => `
+        <article class="safety-card">
+          <h3>⚠ ${sr.title}</h3>
+          <p>${sr.desc}</p>
+        </article>`
+        )
+        .join('');
+    }
+  }
 })();

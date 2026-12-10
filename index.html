@@ -42,12 +42,12 @@
 
         <nav aria-label="التنقل الرئيسي">
           <ul id="nav-links" class="nav-links">
+            <li><a href="#teams">التيمات والمهام</a></li>
             <li><a href="#simulator-3d">المجسم 3D</a></li>
             <li><a href="#part-inspector-3d">تفكيك القطع</a></li>
             <li><a href="#blueprints">المخططات</a></li>
             <li><a href="#electronics">الكهرباء</a></li>
             <li><a href="#components">المكونات</a></li>
-            <li><a href="#assembly">التركيب</a></li>
             <li><a href="#cad-export">طباعة 3D &amp; DXF</a></li>
           </ul>
         </nav>
@@ -60,16 +60,16 @@
         <div class="container hero-grid">
           <div>
             <div class="badge-row">
-              <span class="badge badge-blue">النسخة الهندسية النهائية الكاملة</span>
-              <span class="badge badge-green">تقطيع ليزر بدون حساسات</span>
-              <span class="badge badge-amber">نظام السلم الناعم (فرق 2 مم)</span>
+              <span class="badge badge-blue">100% Standalone — بدون لابتوب خارجي</span>
+              <span class="badge badge-green">قيادة: سيف عادل (Team Leader)</span>
+              <span class="badge badge-amber">نظام السلم الناعم (15 ← 14.8 ← 14.6 سم)</span>
             </div>
 
-            <h1>الدليل الهندسي التفاعلي لنظام السيور والدفع والفرز</h1>
+            <h1>الدليل الهندسي الشامل لمشروع PharmaSort v3.0</h1>
             <p class="hero-lead">
-              كل ما تحتاجه لتنفيذ خط السيور من الألف للياء: محاكي 3D تفاعلي بالأبعاد الحقيقية
-              وميكانيكا الشدّاد، المساقط الهندسية المعدّلة، صور واقعية لكل أداة وما تقوله للبائع
-              بالضبط، دليل قص ولحام الحزام، والتكلفة وأماكن الشراء في مصر.
+              محطة فحص وفرز الأدوية الذكية المستقلة بالكامل: تعمل بـ Raspberry Pi 5 (8GB) وArduino
+              Mega 2560 وكاميرتين (Logitech C920 + Pi Camera Module 3) لقراءة تواريخ الصلاحية
+              المطبوعة والمحفورة بدون باركود، مع توزيع مهام وأدوات التيمات الأربعة ومحاكي 3D كامل.
             </p>
 
             <div class="hero-actions">
@@ -79,17 +79,17 @@
 
             <div class="scope-box">
               <div class="scope-card">
-                <h3>✓ المكونات الميكانيكية (السيور والفرز)</h3>
+                <h3>✓ التيمات الميكانيكية والرؤية (كريم • رضا • زياد)</h3>
                 <p>
-                  السير 1 (50×25 سم) + كاميرا المسح 1 + سيرفو 1 + سيرفو 2 + السير 2 (60×25 سم) +
-                  بوابة الفرز (سيرفو 3) والزحاليق.
+                  تيم 1 (كريم): حركة السيور + YOLOv8n/PaddleOCR | تيم 2 (رضا): حساس IR والزق والفرز
+                  والكاميرتين | تيم 3 (زياد): الصينية 360° + الداشبورد.
                 </p>
               </div>
               <div class="scope-card outside">
-                <h3>⚡ القاعدة المغلقة والكهرباء (140×55×10 سم)</h3>
+                <h3>⚡ القاعدة السفلية والكهرباء والكنترول (تيم 4: أمير)</h3>
                 <p>
-                  باور سبلاي 12V/5-10A + Buck Converter 5V/5A للسيرفوهات + درايفر L298N +
-                  Arduino + الصينية الدوارة وإضاءة 5000K.
+                  القاعدة المغلقة (140×55×10 سم) + 12V 20A SMPS + Raspberry Pi 5 (8GB) + Arduino
+                  Mega 2560 + Buck 5V/5A + L298N + E-STOP + الإضاءة.
                 </p>
               </div>
             </div>
@@ -117,6 +117,38 @@
               <span class="kpi-sub">درايفر L298N + Arduino + Common GND</span>
             </div>
           </div>
+        </div>
+      </section>
+
+      <!-- Section 0: Master Architecture, 4 Teams Tasks & Tools, Safety Rules -->
+      <section id="teams" class="section section-alt">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="section-eyebrow">تحت قيادة: سيف عادل (Team Leader)</span>
+              <h2 class="section-title">العتاد الأساسي، توزيع التاسكات الكبيرة على التيمات الـ 4، وأدوات كل تيم</h2>
+              <p class="section-desc">
+                محطة مستقلة بالكامل (100% Standalone) دون الحاجة لأي لابتوب خارجي، تعتمد على قراءة
+                التواريخ المطبوعة بالحبر والختم البارز مباشرة باستخدام YOLOv8n + PaddleOCR.
+              </p>
+            </div>
+          </div>
+
+          <div id="pillars-grid" class="pillars-grid"></div>
+
+          <div class="tabs-bar" role="group" aria-label="تصفية التيمات">
+            <button type="button" class="tab-btn active" data-team-filter="all">
+              كل التيمات الأربعة
+            </button>
+            <button type="button" class="tab-btn" data-team-filter="team1">تيم 1: كريم</button>
+            <button type="button" class="tab-btn" data-team-filter="team2">تيم 2: رضا</button>
+            <button type="button" class="tab-btn" data-team-filter="team3">تيم 3: زياد</button>
+            <button type="button" class="tab-btn" data-team-filter="team4">تيم 4: أمير</button>
+          </div>
+
+          <div id="teams-grid" class="teams-grid"></div>
+
+          <div id="safety-grid" class="safety-grid"></div>
         </div>
       </section>
 
@@ -498,56 +530,64 @@
             <div class="blueprint-svg-wrap">
               <svg viewBox="0 0 920 330" direction="ltr" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="مخطط التوصيل الكهربائي لنظام PHARMASORT">
                 <rect width="920" height="330" fill="#09101d"/>
-                <!-- 220V AC -> 12V SMPS -->
-                <rect x="28" y="105" width="150" height="105" rx="8" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
-                <text x="103" y="140" fill="#f8fafc" font-size="13" font-weight="bold" text-anchor="middle">12V SMPS PSU</text>
-                <text x="103" y="162" fill="#38bdf8" font-size="11" text-anchor="middle">12V DC / 5A–10A</text>
-                <text x="103" y="184" fill="#94a3b8" font-size="10" text-anchor="middle">AC 220V + Switch + Fuse</text>
+                <!-- 220V AC -> 12V 20A SMPS + E-STOP -->
+                <rect x="24" y="95" width="152" height="115" rx="8" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+                <text x="100" y="130" fill="#f8fafc" font-size="13" font-weight="bold" text-anchor="middle">12V 20A SMPS</text>
+                <text x="100" y="152" fill="#38bdf8" font-size="11" text-anchor="middle">12V DC / 20A (240W)</text>
+                <text x="100" y="174" fill="#fca5a5" font-size="10.5" font-weight="bold" text-anchor="middle">via E-STOP Emergency</text>
+                <text x="100" y="194" fill="#94a3b8" font-size="9.5" text-anchor="middle">+ Cooling Fans</text>
 
                 <!-- 12V Red Bus lines -->
-                <path d="M 178 135 L 250 135 L 250 75 L 300 75" fill="none" stroke="#ef4444" stroke-width="3.5"/>
-                <path d="M 178 135 L 250 135 L 250 190 L 300 190" fill="none" stroke="#ef4444" stroke-width="3.5"/>
-                <text x="235" y="125" fill="#fca5a5" font-size="10.5" font-weight="bold">+12V</text>
+                <path d="M 176 125 L 245 125 L 245 72 L 295 72" fill="none" stroke="#ef4444" stroke-width="3.5"/>
+                <path d="M 176 125 L 245 125 L 245 186 L 295 186" fill="none" stroke="#ef4444" stroke-width="3.5"/>
+                <text x="230" y="114" fill="#fca5a5" font-size="10.5" font-weight="bold">+12V</text>
 
                 <!-- Common GND Black Bus -->
-                <path d="M 178 175 L 230 175 L 230 285 L 780 285" fill="none" stroke="#64748b" stroke-width="3.5"/>
-                <text x="480" y="304" fill="#cbd5e1" font-size="11" font-weight="bold" text-anchor="middle">COMMON GND BUSBAR (الأرضي المشترك لجميع الدوائر)</text>
+                <path d="M 176 175 L 225 175 L 225 292 L 860 292" fill="none" stroke="#64748b" stroke-width="3.5"/>
+                <text x="530" y="312" fill="#cbd5e1" font-size="11" font-weight="bold" text-anchor="middle">COMMON GND BUSBAR (الأرضي المشترك: SMPS + Buck + L298N + Mega 2560 + Pi 5)</text>
 
                 <!-- Buck Converter 5V/5A -->
-                <rect x="300" y="34" width="195" height="90" rx="8" fill="#172554" stroke="#3b82f6" stroke-width="2"/>
-                <text x="397" y="66" fill="#fff" font-size="12.5" font-weight="bold" text-anchor="middle">Buck Converter 5A</text>
-                <text x="397" y="86" fill="#fdba74" font-size="11" text-anchor="middle">Output: 5.5V – 6.0V (5A)</text>
-                <text x="397" y="106" fill="#93c5fd" font-size="10" text-anchor="middle">XL4015 Step-Down</text>
-                <line x1="397" y1="124" x2="397" y2="285" stroke="#64748b" stroke-width="2" stroke-dasharray="4 3"/>
+                <rect x="295" y="30" width="195" height="90" rx="8" fill="#172554" stroke="#3b82f6" stroke-width="2"/>
+                <text x="392" y="62" fill="#fff" font-size="12.5" font-weight="bold" text-anchor="middle">Buck Converter 5A</text>
+                <text x="392" y="82" fill="#fdba74" font-size="11" text-anchor="middle">5.5V – 6.0V (5A) Servos</text>
+                <text x="392" y="102" fill="#93c5fd" font-size="10" text-anchor="middle">XL4015 Step-Down</text>
+                <line x1="392" y1="120" x2="392" y2="292" stroke="#64748b" stroke-width="2" stroke-dasharray="4 3"/>
 
                 <!-- L298N Motor Driver -->
-                <rect x="300" y="150" width="195" height="100" rx="8" fill="#450a0a" stroke="#ef4444" stroke-width="2"/>
-                <text x="397" y="184" fill="#fff" font-size="12.5" font-weight="bold" text-anchor="middle">L298N Motor Driver</text>
-                <text x="397" y="205" fill="#fca5a5" font-size="11" text-anchor="middle">Dual H-Bridge (PWM)</text>
-                <text x="397" y="226" fill="#cbd5e1" font-size="10" text-anchor="middle">OUT1/2 → M1 | OUT3/4 → M2</text>
-                <line x1="370" y1="250" x2="370" y2="285" stroke="#64748b" stroke-width="2"/>
+                <rect x="295" y="146" width="195" height="98" rx="8" fill="#450a0a" stroke="#ef4444" stroke-width="2"/>
+                <text x="392" y="178" fill="#fff" font-size="12.5" font-weight="bold" text-anchor="middle">L298N Motor Driver</text>
+                <text x="392" y="199" fill="#fca5a5" font-size="11" text-anchor="middle">Conv 1 &amp; 2 (Forward/Back)</text>
+                <text x="392" y="220" fill="#cbd5e1" font-size="10" text-anchor="middle">+ Turntable Motor + LED</text>
+                <line x1="365" y1="244" x2="365" y2="292" stroke="#64748b" stroke-width="2"/>
 
                 <!-- Orange 5.5V Line -> 3x MG996R Servos -->
-                <path d="M 495 75 L 620 75" fill="none" stroke="#f97316" stroke-width="3.5"/>
-                <text x="558" y="65" fill="#fdba74" font-size="10.5" font-weight="bold" text-anchor="middle">5.5V / 5A Power</text>
-                <rect x="620" y="30" width="265" height="92" rx="8" fill="#1e293b" stroke="#f97316" stroke-width="2"/>
-                <text x="752" y="60" fill="#fff" font-size="12.5" font-weight="bold" text-anchor="middle">3 × MG996R Servos</text>
-                <text x="752" y="80" fill="#fdba74" font-size="11" text-anchor="middle">Servo 1 + Servo 2 + Servo 3</text>
-                <text x="752" y="102" fill="#fca5a5" font-size="10" text-anchor="middle">Peak 2.5A each (NEVER from Arduino 5V!)</text>
+                <path d="M 490 72 L 585 72" fill="none" stroke="#f97316" stroke-width="3.5"/>
+                <text x="538" y="62" fill="#fdba74" font-size="10.5" font-weight="bold" text-anchor="middle">5.5V / 5A</text>
+                <rect x="585" y="28" width="300" height="88" rx="8" fill="#1e293b" stroke="#f97316" stroke-width="2"/>
+                <text x="735" y="56" fill="#fff" font-size="12.5" font-weight="bold" text-anchor="middle">3 × MG996R Servos + IR Sensor</text>
+                <text x="735" y="76" fill="#fdba74" font-size="11" text-anchor="middle">Push 1 + Push 2 + Diverter Gate 3</text>
+                <text x="735" y="98" fill="#fca5a5" font-size="10" text-anchor="middle">Peak 2.5A each (Isolated from Mega!)</text>
 
                 <!-- Motors Output -->
-                <path d="M 495 190 L 620 190" fill="none" stroke="#ef4444" stroke-width="3.5"/>
-                <rect x="620" y="148" width="265" height="82" rx="8" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
-                <text x="752" y="178" fill="#fff" font-size="12.5" font-weight="bold" text-anchor="middle">2 × 12V DC Motors + 5000K LED</text>
-                <text x="752" y="198" fill="#6ee7b7" font-size="11" text-anchor="middle">GB37-520 (Conv 1 &amp; Conv 2)</text>
-                <text x="752" y="216" fill="#cbd5e1" font-size="10" text-anchor="middle">10–15 cm/s Linear Speed</text>
+                <path d="M 490 186 L 585 186" fill="none" stroke="#ef4444" stroke-width="3.5"/>
+                <rect x="585" y="138" width="300" height="72" rx="8" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+                <text x="735" y="166" fill="#fff" font-size="12" font-weight="bold" text-anchor="middle">2 × GB37-520 Motors + Turntable + LED</text>
+                <text x="735" y="188" fill="#6ee7b7" font-size="10.5" text-anchor="middle">5000K Diffused Lighting • 10–15 cm/s</text>
 
-                <!-- Arduino Controller -->
-                <rect x="520" y="242" width="190" height="36" rx="6" fill="#0f766e" stroke="#2dd4bf" stroke-width="2"/>
-                <text x="615" y="264" fill="#fff" font-size="11.5" font-weight="bold" text-anchor="middle">Arduino + PC AI (PWM Signals)</text>
-                <!-- PWM Cyan Signal Lines -->
-                <path d="M 615 242 L 615 100 L 620 100" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5 3"/>
-                <path d="M 520 260 L 455 260 L 455 250" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5 3"/>
+                <!-- Raspberry Pi 5 (8GB) + Arduino Mega 2560 -->
+                <rect x="470" y="232" width="195" height="46" rx="6" fill="#0f766e" stroke="#2dd4bf" stroke-width="2"/>
+                <text x="567" y="253" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">Arduino Mega 2560</text>
+                <text x="567" y="269" fill="#99f6e4" font-size="9.5" text-anchor="middle">PWM + IR Sensor + Motors</text>
+
+                <rect x="690" y="226" width="195" height="54" rx="6" fill="#14532d" stroke="#22c55e" stroke-width="2"/>
+                <text x="787" y="246" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">Raspberry Pi 5 (8GB)</text>
+                <text x="787" y="262" fill="#86efac" font-size="9.5" text-anchor="middle">YOLOv8n + PaddleOCR + Streamlit</text>
+                <text x="787" y="275" fill="#bae6fd" font-size="9" text-anchor="middle">CSI Pi Cam 3 + USB C920 + 27W PD</text>
+
+                <!-- USB Serial + PWM Signal Lines -->
+                <line x1="665" y1="255" x2="690" y2="255" stroke="#38bdf8" stroke-width="3"/>
+                <path d="M 567 232 L 567 98 L 585 98" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5 3"/>
+                <path d="M 470 255 L 445 255 L 445 244" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5 3"/>
               </svg>
             </div>
             <p class="blueprint-caption">

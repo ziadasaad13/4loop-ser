@@ -34,7 +34,7 @@
     tensioner:
       'نظام الشدّاد (M5 Tensioner): مجرى بيضاوي 15 مم في طرف البكرة الحرة مع بلوك شدّاد وبلي 608ZZ ومسمار M5 طويل لضبط استقامة الحزام العريض (23 سم).',
     electronics:
-      'دائرة الكهرباء داخل القاعدة (140×55×10 سم): باور سبلاي 12V/5-10A + Buck Converter 5V/5A مستقل للسيرفوهات + درايفر L298N للموتورين + Arduino + Common GND.',
+      'القاعدة والكنترول (تيم 4 أمير + زياد): 12V 20A SMPS + Raspberry Pi 5 (8GB) بمبرد نشط + Arduino Mega 2560 + Buck 5V/5A + L298N + زر طوارئ E-STOP.',
   };
 
   function createBeltTexture() {
@@ -495,26 +495,44 @@
       baseGroup.add(vent);
     }
 
+    // E-STOP Emergency Mushroom Button on top-front-left of 140x55 Base!
+    const estopGroup = new THREE.Group();
+    estopGroup.position.set(-58, 10.0, 22.5);
+    const estopBox = new THREE.Mesh(new THREE.BoxGeometry(5.2, 2.2, 5.2), mats.servoBody);
+    estopBox.position.y = 1.1;
+    const estopYellow = new THREE.Mesh(
+      new THREE.CylinderGeometry(2.1, 2.2, 0.4, 24),
+      new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.4 })
+    );
+    estopYellow.position.y = 2.3;
+    const estopRedBtn = new THREE.Mesh(
+      new THREE.CylinderGeometry(1.5, 1.2, 1.1, 24),
+      new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.3 })
+    );
+    estopRedBtn.position.y = 3.0;
+    estopGroup.add(estopBox, estopYellow, estopRedBtn);
+    baseGroup.add(estopGroup);
+
     // -------------------------------------------------------------------------
     // FULL 3D ELECTRONICS & WIRING HARNESSES INSIDE THE 140x55x10cm BASE!
     // -------------------------------------------------------------------------
     const electronicsGroup = new THREE.Group();
 
-    // A) 12V / 5A-10A Perforated Metal SMPS Power Supply (-45, Y, +6)
+    // A) 12V 20A Perforated Metal SMPS Power Supply (-45, Y, +6)
     const psuGroup = new THREE.Group();
     psuGroup.position.set(-45, 2.8, 6);
-    const psuBody = new THREE.Mesh(new THREE.BoxGeometry(19.0, 4.6, 10.5), mats.aluminumTrim);
-    const psuTerm = new THREE.Mesh(new THREE.BoxGeometry(2.0, 1.8, 9.0), mats.chuteGreen);
-    psuTerm.position.set(9.8, -0.8, 0);
+    const psuBody = new THREE.Mesh(new THREE.BoxGeometry(20.0, 4.8, 11.0), mats.aluminumTrim);
+    const psuTerm = new THREE.Mesh(new THREE.BoxGeometry(2.0, 1.8, 9.5), mats.chuteGreen);
+    psuTerm.position.set(10.3, -0.8, 0);
     const psuLed = new THREE.Mesh(
       new THREE.SphereGeometry(0.4, 12, 12),
       new THREE.MeshBasicMaterial({ color: 0x38bdf8 })
     );
-    psuLed.position.set(9.6, 1.5, 3.2);
+    psuLed.position.set(10.0, 1.5, 3.4);
     psuGroup.add(psuBody, psuTerm, psuLed);
     electronicsGroup.add(psuGroup);
 
-    // B) 5V-6V / 5A Buck Converter (XL4015 Step-Down with Inductor + Heatsink) (-18, Y, +8)
+    // B) 5V-6V / 5A Buck Converter (XL4015 Step-Down) (-18, Y, +8)
     const buckGroup = new THREE.Group();
     buckGroup.position.set(-18, 1.2, 8);
     const buckPcb = new THREE.Mesh(new THREE.BoxGeometry(8.5, 0.4, 5.2), mats.pcbBlue);
@@ -534,9 +552,9 @@
     buckGroup.add(buckPcb, buckCoil, buckSink, buckCap1, buckCap2, buckTrimPot);
     electronicsGroup.add(buckGroup);
 
-    // C) L298N Dual H-Bridge Motor Driver (+4, Y, +8)
+    // C) L298N Dual H-Bridge Motor Driver (+2, Y, +8)
     const l298Group = new THREE.Group();
-    l298Group.position.set(4, 1.2, 8);
+    l298Group.position.set(2, 1.2, 8);
     const l298Pcb = new THREE.Mesh(new THREE.BoxGeometry(6.8, 0.4, 6.8), mats.pcbRed);
     const l298Sink = new THREE.Mesh(new THREE.BoxGeometry(3.8, 2.8, 2.0), mats.servoBody);
     l298Sink.position.set(0, 1.6, -1.6);
@@ -547,23 +565,41 @@
     l298Group.add(l298Pcb, l298Sink, l298TermL, l298TermR);
     electronicsGroup.add(l298Group);
 
-    // D) Arduino Mega / Uno Controller (+24, Y, +8)
+    // D) Arduino Mega 2560 Controller (+20, Y, +8)
     const ardGroup = new THREE.Group();
-    ardGroup.position.set(24, 1.2, 8);
-    const ardPcb = new THREE.Mesh(new THREE.BoxGeometry(10.5, 0.4, 6.2), mats.pcbTeal);
+    ardGroup.position.set(20, 1.2, 8);
+    const ardPcb = new THREE.Mesh(new THREE.BoxGeometry(11.2, 0.4, 5.8), mats.pcbTeal);
     const ardUsb = new THREE.Mesh(new THREE.BoxGeometry(1.8, 1.3, 1.6), mats.aluminumTrim);
-    ardUsb.position.set(-4.5, 0.85, -1.5);
-    const ardChip = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.4, 2.2), mats.servoBody);
-    ardChip.position.set(0.5, 0.4, 0);
+    ardUsb.position.set(-4.8, 0.85, -1.5);
+    const ardChip = new THREE.Mesh(new THREE.BoxGeometry(2.0, 0.4, 2.0), mats.servoBody);
+    ardChip.position.set(0, 0.4, 0);
+    const ardMegaHeader = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.7, 4.8), mats.servoBody);
+    ardMegaHeader.position.set(4.5, 0.55, 0);
     const ardLed = new THREE.Mesh(
       new THREE.SphereGeometry(0.32, 10, 10),
       new THREE.MeshBasicMaterial({ color: 0x10b981 })
     );
-    ardLed.position.set(3.2, 0.5, 1.5);
-    ardGroup.add(ardPcb, ardUsb, ardChip, ardLed);
+    ardLed.position.set(3.0, 0.5, 1.5);
+    ardGroup.add(ardPcb, ardUsb, ardChip, ardMegaHeader, ardLed);
     electronicsGroup.add(ardGroup);
 
-    // E) Common GND & Power Busbar Terminal Block (-6, Y, +18)
+    // E) Raspberry Pi 5 (8GB) + Active Cooler Fan & Heatsink (+38, Y, -5)
+    const piGroup = new THREE.Group();
+    piGroup.position.set(38, 1.3, -5);
+    const piPcb = new THREE.Mesh(new THREE.BoxGeometry(8.8, 0.38, 5.8), mats.chuteGreen);
+    const piCooler = new THREE.Mesh(new THREE.BoxGeometry(5.6, 1.4, 4.2), mats.aluminumTrim);
+    piCooler.position.set(-0.5, 0.9, 0);
+    const piFan = new THREE.Mesh(
+      new THREE.CylinderGeometry(1.5, 1.5, 0.3, 20),
+      mats.servoBody
+    );
+    piFan.position.set(0.2, 1.65, 0);
+    const piUsbPorts = new THREE.Mesh(new THREE.BoxGeometry(1.6, 1.5, 4.8), mats.aluminumTrim);
+    piUsbPorts.position.set(3.8, 0.95, 0);
+    piGroup.add(piPcb, piCooler, piFan, piUsbPorts);
+    electronicsGroup.add(piGroup);
+
+    // F) Common GND Busbar (-6, Y, +18) + USB Serial Cable (Pi 5 <-> Mega 2560)
     const busGroup = new THREE.Group();
     busGroup.position.set(-6, 1.4, 18);
     const busBar = new THREE.Mesh(new THREE.BoxGeometry(14.0, 1.4, 2.4), mats.servoBody);
@@ -574,6 +610,12 @@
       busGroup.add(screw);
     }
     electronicsGroup.add(busGroup);
+
+    // USB Serial Link (Mega USB -> Pi 5 USB) + 22-pin CSI Ribbon (Pi 5 -> Side Camera)
+    electronicsGroup.add(
+      makeWireCurve([[15, 1.8, 6.5], [22, 2.0, -1], [34, 1.8, -5]], 0.2, mats.wireSignal),
+      makeWireCurve([[36, 1.6, -2], [12, 3.0, 6], [-8.5, 10.2, 12.2]], 0.16, mats.wireOrange)
+    );
 
     // F) 3D Color-Coded Wiring Harnesses connecting PSU -> Buck/L298N -> Motors & Servos!
     // 12V Red Bus: PSU -> L298N & Buck Converter
@@ -886,8 +928,28 @@
     scene.add(lip2);
     registerExplode(lip2, new THREE.Vector3(0, 6, 0));
 
+    // IR Detection Sensor (Team 2) at end of Conveyor 1 before Servo 1 Push Point!
+    const irSensorGroup = new THREE.Group();
+    irSensorGroup.position.set(-25.0, 26.8, 12.6);
+    const irPcb = new THREE.Mesh(new THREE.BoxGeometry(3.2, 1.4, 0.4), mats.pcbBlue);
+    const irEmit = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.28, 0.28, 0.8, 12).rotateX(Math.PI / 2),
+      mats.servoBody
+    );
+    irEmit.position.set(-0.5, 0, -0.5);
+    const irRecv = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.28, 0.28, 0.8, 12).rotateX(Math.PI / 2),
+      mats.slipLip
+    );
+    irRecv.position.set(0.5, 0, -0.5);
+    const irLedMat = new THREE.MeshBasicMaterial({ color: 0x334155 });
+    const irStatusLed = new THREE.Mesh(new THREE.SphereGeometry(0.28, 10, 10), irLedMat);
+    irStatusLed.position.set(0, 0.85, 0);
+    irSensorGroup.add(irPcb, irEmit, irRecv, irStatusLed);
+    scene.add(irSensorGroup);
+
     // =========================================================================
-    // 5. TURNTABLE (Team 3: Ø 20 cm, H = 24.8 cm) + 360° CAMERA ARCH
+    // 5. TURNTABLE (Team 3: Ø 20 cm, H = 24.8 cm) + DUAL-CAMERA ARCH (C920 + Pi Cam 3)
     // =========================================================================
     const turntableGroup = new THREE.Group();
     turntableGroup.position.set(-8.5, 10.0, 0);
@@ -912,18 +974,27 @@
     const ttTopBar = new THREE.Mesh(new THREE.BoxGeometry(2.4, 1.2, 29.8), mats.frame);
     ttTopBar.position.set(0, 29.0, 0);
 
-    const ttCamTop = new THREE.Mesh(new THREE.BoxGeometry(3.0, 2.0, 3.0), mats.servoBody);
+    // Top Camera: Logitech C920 / C922 Pro HD (wide horizontal body + Zeiss ring)
+    const ttCamTop = new THREE.Mesh(new THREE.BoxGeometry(2.4, 1.8, 5.4), mats.servoBody);
     ttCamTop.position.set(0, 27.6, 0);
-    const ttCamLens = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.7, 1.0, 18), mats.motorGearbox);
-    ttCamLens.position.set(0, 26.2, 0);
-
-    const ttCamSide = new THREE.Mesh(new THREE.BoxGeometry(2.4, 2.4, 2.4), mats.servoBody);
-    ttCamSide.position.set(0, 20.5, 12.6);
-    const ttSideLens = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.7, 0.6, 0.9, 16).rotateX(Math.PI / 2),
-      mats.motorGearbox
+    const ttCamLens = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 0.85, 0.9, 20), mats.motorGearbox);
+    ttCamLens.position.set(0, 26.4, 0);
+    const ttCamBlueLed = new THREE.Mesh(
+      new THREE.BoxGeometry(0.25, 0.25, 1.8),
+      new THREE.MeshBasicMaterial({ color: 0x38bdf8 })
     );
-    ttSideLens.position.set(0, 20.5, 11.2);
+    ttCamBlueLed.position.set(1.25, 27.6, 0);
+
+    // Side/Angled Camera: Raspberry Pi Camera Module 3 (12MP IMX708) + 22-pin CSI Ribbon
+    const ttCamSide = new THREE.Mesh(new THREE.BoxGeometry(2.6, 2.5, 0.6), mats.chuteGreen);
+    ttCamSide.position.set(0, 19.5, 12.6);
+    ttCamSide.rotation.x = 0.25;
+    const ttSideLens = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.65, 0.65, 0.9, 16).rotateX(Math.PI / 2),
+      mats.servoBody
+    );
+    ttSideLens.position.set(0, 19.5, 11.9);
+    ttSideLens.rotation.x = 0.25;
 
     const ttLed = new THREE.Mesh(
       new THREE.BoxGeometry(1.0, 0.35, 22.0),
@@ -940,6 +1011,7 @@
       ttTopBar,
       ttCamTop,
       ttCamLens,
+      ttCamBlueLed,
       ttCamSide,
       ttSideLens,
       ttLed
@@ -1206,31 +1278,34 @@
       let belt2Moving = false;
 
       if (t < 2.8) {
-        // Stage 1: Travel along 50cm Conveyor 1 under Camera 1
+        // Stage 1: Travel along 50cm Conveyor 1 -> IR Sensor Detection at Push Point
         const p = Math.min(t / 2.2, 1);
         medBox.position.set(-64.0 + p * 39.0, 26.6, 0);
         medBox.rotation.set(0, 0, 0);
         belt1Moving = p < 1;
+        irLedMat.color.setHex(p >= 0.92 ? 0xef4444 : 0x10b981);
         statusLabel =
-          t < 1.6
-            ? '1/5: مرور العلبة أسفل الكاميرا 1 على السير 1 (50×25 سم • ارتفاع 15 سم)'
-            : '1/5: توقف السير 1 أمام ذراع سيرفو 1';
+          p < 0.92
+            ? '1/5: إدخال العلبة على السير 1 (50×25 سم • ارتفاع 15 سم)'
+            : '2/5: حساس IR اكتشف العلبة وأوقف السير 1 أمام سيرفو الزق';
       } else if (t < 4.5) {
         // Stage 2: Servo 1 sweeps across Slip Lip 1 onto Turntable (-2mm)
+        irLedMat.color.setHex(0xef4444);
         const p = (t - 2.8) / 1.7;
         const push = Math.sin(Math.min(p * 1.35, 1) * Math.PI);
         s1Angle = Math.PI - push * (Math.PI * 0.54);
         const moveP = Math.min(p * 1.25, 1);
         medBox.position.set(-25.0 + moveP * 16.5, 26.6 - moveP * 0.2, 0);
         medBox.rotation.set(0, 0, 0);
-        statusLabel = '2/5: سيرفو 1 يدفع العلبة فوق شفة 1 نحو الصينية (-2 مم)';
+        statusLabel = '2/5: سيرفو 1 يدفع العلبة فوق شفة 1 نحو المنصة الدوارة (-2 مم)';
       } else if (t < 6.6) {
-        // Stage 3: Turntable rotates 360° (H=24.8cm)
+        // Stage 3: Turntable rotates 360° under Dual Cameras (C920 + Pi Cam 3)
+        irLedMat.color.setHex(0x10b981);
         const p = (t - 4.5) / 2.1;
         ttAngle = p * Math.PI * 2;
         medBox.position.set(-8.5, 26.4, 0);
         medBox.rotation.set(0, ttAngle, 0);
-        statusLabel = '3/5: دوران الصينية 360° (14.8 سم فوق القاعدة) لقراءة الصلاحية';
+        statusLabel = '3/5: فحص 360° (Logitech C920 + Pi Cam 3) + YOLOv8n & PaddleOCR';
       } else if (t < 8.2) {
         // Stage 4: Servo 2 sweeps onto 60cm Conveyor 2 (-2mm)
         const p = (t - 6.6) / 1.6;

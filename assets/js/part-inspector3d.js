@@ -194,40 +194,40 @@
       ],
     },
     electronics: {
-      title: 'وحدة الكهرباء والتحكم داخل القاعدة (12V PSU + Buck 5V + L298N + Arduino)',
+      title: 'وحدة الكهرباء والتحكم (Pi 5 8GB + Arduino Mega 2560 + 12V 20A SMPS + E-STOP)',
       summary:
-        'توضع بالكامل داخل القاعدة السفلية المغلقة (140×55×10 سم) مع عزل خط السيرفوهات عن الأردوينو وتوحيد الأرضي المشترك.',
+        'العتاد المركزي داخل القاعدة السفلية المغلقة (140×55×10 سم) لتشغيل الذكاء الاصطناعي محلياً (100% Standalone) وحماية السيرفوهات بزر طوارئ E-STOP.',
       subParts: [
         {
           id: 'psu',
-          name: 'باور سبلاي 12V / 5A–10A (SMPS)',
-          spec: 'تغذية رئيسية للموتورين وخط الـ LED ومحوّل الجهد',
+          name: 'باور سبلاي 12V 20A SMPS + زر طوارئ E-STOP',
+          spec: 'تغذية رئيسية للموتورين والصينية والإضاءة + فصل طوارئ فوري',
           role: 'يوفر تياراً ثابتاً عالي الكفاءة بدون هبوط جهد أثناء التشغيل.',
         },
         {
           id: 'buck',
-          name: 'محوّل Buck Converter (5V–6V / 5A)',
-          spec: 'XL4015 بمشتت ألومنيوم وملف نحاسي',
-          role: 'يغذي السيرفوهات الـ 3 بتيار يصل إلى 5A لحماية بنّة الأردوينو.',
+          name: 'محوّل Buck Converter (5V/5A) + درايفر L298N',
+          spec: 'XL4015 بمشتت ألومنيوم + L298N Dual H-Bridge',
+          role: 'يغذي السيرفوهات الـ 3 بتيار يصل إلى 5A، ويدير سرعة واتجاه الموتورين.',
         },
         {
           id: 'driver',
-          name: 'درايفر L298N ثنائي القناة',
-          spec: 'قناتان للموتورين GB37-520 مع تحكم PWM',
-          role: 'يدير سرعة السيرين (10–15 سم/ث) ويوقفهما فوراً أمام السيرفو.',
+          name: 'Raspberry Pi 5 (8GB) + Active Cooler + 27W PD',
+          spec: 'Cortex-A76 + YOLOv8n + PaddleOCR + SQLite + Streamlit',
+          role: 'العقل التحليلي المستقل لتشغيل الكاميرتين والـ AI والداشبورد.',
         },
         {
           id: 'mcu',
-          name: 'Arduino Uno / Mega + Common GND Busbar',
-          spec: 'يتصل بالكاميرا والذكاء الاصطناعي عبر USB',
-          role: 'يصدر إشارات التحكم للسيرفوهات والمواتير مع توحيد الأرضي.',
+          name: 'Arduino Mega 2560 + حساس IR + Common GND',
+          spec: 'متصل بـ Pi 5 عبر كابل USB Serial',
+          role: 'يتحكم في المواتير، السيرفوهات، المنصة الدوارة، حساس IR، والإضاءة.',
         },
       ],
       installSteps: [
-        'ثبّت باور سبلاي 12V ومحوّل الـ Buck ودرايفر L298N والأردوينو على قواعد عازلة داخل القاعدة (140×55×10 سم).',
-        'اضبط خرج الـ Buck Converter على 5.5V بالأفوميتر قبل توصيل أي سيرفو.',
-        'وصّل الـ +12V لدخل L298N ودخل الـ Buck، ووصّل خرج الـ Buck (5.5V) مباشرة لخطوط الطاقة الحمراء للسيرفوهات الـ 3.',
-        'اربط الأرضي (GND) للباور سبلاي، والـ Buck، وL298N، والأردوينو في روزتة Common GND واحدة لضمان استقرار الإشارة.',
+        'ثبّت باور سبلاي 12V 20A ومحوّل الـ Buck ودرايفر L298N وArduino Mega وRaspberry Pi 5 على قواعد عازلة مع مراوح التبريد داخل القاعدة.',
+        'وصّل زر الطوارئ E-STOP على خط تغذية المواتير والسيرفوهات للفصل الفوري، واضبط خرج الـ Buck على 5.5V قبل توصيل السيرفوهات.',
+        'وصّل كابل USB Serial بين Raspberry Pi 5 وArduino Mega 2560، وكابل CSI 22-pin للكاميرا الجانبية وUSB 3.0 لكاميرا Logitech C920.',
+        'اربط الأرضي (GND) للباور سبلاي، والـ Buck، وL298N، وArduino Mega في روزتة Common GND واحدة لضمان استقرار الإشارة.',
       ],
     },
   };
@@ -561,16 +561,18 @@
     }
 
     function buildElectronicsPart() {
-      // 1. 12V SMPS Power Supply
+      // 1. 12V 20A SMPS + E-STOP
       const psuGrp = new THREE.Group();
       psuGrp.position.set(-3.8, 0, -0.8);
       const psuBox = new THREE.Mesh(new THREE.BoxGeometry(3.4, 1.4, 2.2), mats.gearbox);
       const psuTerm = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.5, 1.8), mats.green);
       psuTerm.position.set(1.8, -0.2, 0);
-      psuGrp.add(psuBox, psuTerm);
+      const estop = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.38, 0.5, 16), mats.red);
+      estop.position.set(-1.2, 0.9, 1.2);
+      psuGrp.add(psuBox, psuTerm, estop);
       registerNode('psu', psuGrp, new THREE.Vector3(-2.5, 1.5, 0));
 
-      // 2. Buck Converter 5V/5A
+      // 2. Buck Converter 5V/5A + L298N
       const buckGrp = new THREE.Group();
       buckGrp.position.set(-0.2, 0, -1.2);
       const bPcb = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.25, 1.4), mats.coupler);
@@ -578,24 +580,26 @@
       bCoil.position.set(-0.4, 0.35, 0);
       const bSink = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.6, 0.7), mats.gearbox);
       bSink.position.set(0.5, 0.4, 0);
-      buckGrp.add(bPcb, bCoil, bSink);
+      const l298 = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.25, 1.4), mats.red);
+      l298.position.set(2.2, 0, 0);
+      buckGrp.add(bPcb, bCoil, bSink, l298);
       registerNode('buck', buckGrp, new THREE.Vector3(0, 2.2, -1.5));
 
-      // 3. L298N Motor Driver
+      // 3. Raspberry Pi 5 (8GB) + Active Cooler
       const drvGrp = new THREE.Group();
-      drvGrp.position.set(2.8, 0, -1.0);
-      const dPcb = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.25, 1.8), mats.red);
-      const dSink = new THREE.Mesh(new THREE.BoxGeometry(1.0, 0.9, 0.6), mats.servo);
-      dSink.position.set(0, 0.55, -0.4);
-      drvGrp.add(dPcb, dSink);
+      drvGrp.position.set(2.8, 0, 0.6);
+      const piPcb = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.22, 1.7), mats.green);
+      const piCool = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.55, 1.1), mats.gearbox);
+      piCool.position.set(0, 0.38, 0);
+      drvGrp.add(piPcb, piCool);
       registerNode('driver', drvGrp, new THREE.Vector3(2.0, 1.8, 0));
 
-      // 4. Arduino + Common GND Busbar
+      // 4. Arduino Mega 2560 + Common GND Busbar
       const mcuGrp = new THREE.Group();
-      mcuGrp.position.set(1.2, 0, 2.0);
-      const aPcb = new THREE.Mesh(new THREE.BoxGeometry(3.0, 0.25, 1.8), mats.green);
+      mcuGrp.position.set(0.4, 0, 2.2);
+      const aPcb = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.25, 1.8), mats.coupler);
       const aUsb = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.45, 0.55), mats.gearbox);
-      aUsb.position.set(-1.3, 0.35, -0.4);
+      aUsb.position.set(-1.5, 0.35, -0.4);
       const bus = new THREE.Mesh(new THREE.BoxGeometry(3.6, 0.45, 0.7), mats.servo);
       bus.position.set(-2.2, 0.1, 1.2);
       mcuGrp.add(aPcb, aUsb, bus);
