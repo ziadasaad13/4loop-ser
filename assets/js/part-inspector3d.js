@@ -157,9 +157,9 @@
       ],
     },
     transition: {
-      title: 'منطقة الانتقال السلس (شفتا الانزلاق 1.5 مم + الزحاليق 3 مم)',
+      title: 'منطقة الفرز بعد السير 2: سيرفو وسط (يمين/شمال) + قاعدتا التجميع',
       summary:
-        'المسؤولة عن إغلاق الفجوة الميتة (28 مم) ومنع انقلاب علب الدواء الصغيرة مع فرزها بعد السير 2.',
+        'سيرفو 3 (MG996R) يقع في المنتصف بعد مخرج السير 2 مباشرة ليوجه العلبة يميناً أو شمالاً نحو القاعدتين السفليتين (سليم أخضر / منتهي أحمر).',
       subParts: [
         {
           id: 'lip',
@@ -169,28 +169,28 @@
         },
         {
           id: 'gate',
-          name: 'بوابة الفرز المتحركة (سيرفو 3)',
-          spec: 'ذراع موجه يميل يميناً أو يساراً بنهاية السير 2',
-          role: 'توجّه العلبة فور صدور قرار الذكاء الاصطناعي.',
+          name: 'سيرفو الفرز الأوسط (MG996R في النص بعد السير 2)',
+          spec: 'يدور يميناً (Expired / <70%) أو شمالاً (Not Expired)',
+          role: 'يوجه العلبة الساقطة من نهاية السير 2 نحو إحدى القاعدتين.',
         },
         {
           id: 'greenChute',
-          name: 'زحليقة السليم (أكريليك أخضر 3 مم)',
-          spec: 'تنحدر من ارتفاع 17.6 سم إلى 10.0 سم',
+          name: 'القاعدة السفلية اليسرى — سليم (أخضر 3 مم)',
+          spec: 'مثبتة على القاعدة 140×55 سم أسفل مخرج السير 2 (يسار)',
           role: 'تستقبل العلب السليمة صالحة الاستخدام.',
         },
         {
           id: 'redChute',
-          name: 'زحليقة المنتهي (أكريليك أحمر 3 مم)',
-          spec: 'تنحدر من ارتفاع 17.6 سم إلى 10.0 سم',
-          role: 'تفصل العلب منتهية الصلاحية أو المرفوضة.',
+          name: 'القاعدة السفلية اليمنى — منتهي (أحمر 3 مم)',
+          spec: 'مثبتة على القاعدة 140×55 سم أسفل مخرج السير 2 (يمين)',
+          role: 'تفصل العلب منتهية الصلاحية أو الأقل من 70% ثقة.',
         },
       ],
       installSteps: [
-        'اشطف حافة قطعة الأكريليك الـ 1.5 مم بزاوية مائلة ناعمة بالمبرد أو الصنفرة.',
-        'ثبّت شفة الانزلاق 1 عند مخرج السير 1 بحيث تبدأ مماسة لأعلى نقطة في البكرة وتنتهي قبل الصينية بـ 1–2 مم.',
-        'ثبّت شفة الانزلاق 2 بنفس الطريقة عند مدخل السير 2 مع الحفاظ على التدرج (-2 مم في كل خطوة).',
-        'ركّب الزحليقتين الخضراء والحمراء بنهاية السير 2 (من 24.6 إلى 10.0 سم)، واضبط زاوية بوابة سيرفو 3 لتغلق مسار وتفتح الآخر.',
+        'اشطف حافة قطعة الأكريليك الـ 1.5 مم بزاوية مائلة ناعمة وثبّتها عند مخرج 1 ومدخل 2.',
+        'ثبّت قاعدتي التجميع (الخضراء يساراً والحمراء يميناً) فوق القاعدة الرئيسية مباشرة بعد نهاية السير 2.',
+        'ثبّت سيرفو الفرز 3 في المنتصف تماماً (Z=0) بعد نهاية السير 2 في فتحة 40×20 مم واضبط ذراعه ليفتح يميناً وشمالاً بانسيابية.',
+        'جرّب إسقاط علبة دواء للتحقق من سقوطها بدقة داخل القاعدة الخضراء أو الحمراء بدون ارتداد.',
       ],
     },
     electronics: {
@@ -518,36 +518,36 @@
       // 1. Slip Lip
       const lGrp = new THREE.Group();
       const lip = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.14, 4.6), mats.lip);
-      lip.position.set(-2.8, 1.0, 0);
+      lip.position.set(-3.2, 1.4, 0);
       lGrp.add(lip);
       registerNode('lip', lGrp, new THREE.Vector3(-1.5, 2.2, 0));
 
-      // 2. Servo 3 Gate
+      // 2. Center Servo 3 Diverter (at X=0, Z=0 after Conveyor 2 exit)
       const gGrp = new THREE.Group();
-      const gate = new THREE.Mesh(new THREE.BoxGeometry(3.8, 1.2, 0.3), mats.horn);
-      gate.position.set(-0.2, 1.4, 0);
-      gate.rotation.y = 0.42;
-      gGrp.add(gate);
+      const s3Body = new THREE.Mesh(new THREE.BoxGeometry(1.4, 1.2, 0.8), mats.servo);
+      s3Body.position.set(0.4, 0.5, 0);
+      const gate = new THREE.Mesh(new THREE.BoxGeometry(3.6, 1.3, 0.28), mats.horn);
+      gate.position.set(0.0, 1.4, 0);
+      gate.rotation.y = 0.55;
+      gGrp.add(s3Body, gate);
       registerNode('gate', gGrp, new THREE.Vector3(0, 2.6, 0));
 
-      // 3. Green Chute
+      // 3. Left Collection Base (Green Valid)
       const gcGrp = new THREE.Group();
-      const gChute = new THREE.Mesh(new THREE.BoxGeometry(5.5, 0.25, 3.4), mats.green);
-      gChute.position.set(2.5, -0.2, -2.0);
-      gChute.rotation.z = -0.45;
-      gcGrp.add(gChute);
-      registerNode('greenChute', gcGrp, new THREE.Vector3(1.5, 0, -2.0));
+      const gBin = new THREE.Mesh(new THREE.BoxGeometry(4.4, 1.1, 3.6), mats.green);
+      gBin.position.set(1.5, -1.3, -2.4);
+      gcGrp.add(gBin);
+      registerNode('greenChute', gcGrp, new THREE.Vector3(1.5, -1.0, -2.0));
 
-      // 4. Red Chute
+      // 4. Right Collection Base (Red Expired)
       const rcGrp = new THREE.Group();
-      const rChute = new THREE.Mesh(new THREE.BoxGeometry(5.5, 0.25, 3.4), mats.red);
-      rChute.position.set(2.5, -0.2, 2.0);
-      rChute.rotation.z = -0.45;
-      rcGrp.add(rChute);
-      registerNode('redChute', rcGrp, new THREE.Vector3(1.5, 0, 2.0));
+      const rBin = new THREE.Mesh(new THREE.BoxGeometry(4.4, 1.1, 3.6), mats.red);
+      rBin.position.set(1.5, -1.3, 2.4);
+      rcGrp.add(rBin);
+      registerNode('redChute', rcGrp, new THREE.Vector3(1.5, -1.0, 2.0));
 
       camera.position.set(8.5, 6.5, 11.0);
-      controls.target.set(0.5, 0.5, 0);
+      controls.target.set(0.5, 0.2, 0);
     }
 
     function applyExplodeAndHighlight() {

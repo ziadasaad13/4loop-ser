@@ -213,7 +213,26 @@
       return { filename: 'PVC_Centering_Discs_35.5mm_Bore8mm.dxf', content: wrapDXF(ents) };
     }
 
-    // servoBracket DXF (64 x 38 mm + 40x20mm slot + 4x M3 holes)
+    if (dxfKey === 'baseLayout') {
+      // 1400 x 550 mm Electronics Base Floorplan with Zone Baffle & Fan Cutouts
+      ents += dxfRect(0, 0, 1400, 550, 'CUT_OUTER');
+      // 12V 20A SMPS Footprint (215 x 115 mm) at (150, 220)
+      ents += dxfRect(150, 220, 215, 115, 'MOUNT_GUIDES');
+      // Buck Converter (85 x 52 mm) & L298N (68 x 68 mm)
+      ents += dxfRect(460, 140, 85, 52, 'MOUNT_GUIDES');
+      ents += dxfRect(620, 140, 68, 68, 'MOUNT_GUIDES');
+      // Thermal Isolation Baffle Line at X=870 mm
+      ents += dxfLine(870, 40, 870, 510, 'BAFFLE_LINE');
+      // Arduino Mega 2560 (102 x 54 mm) & Raspberry Pi 5 (85 x 56 mm)
+      ents += dxfRect(940, 140, 102, 54, 'MOUNT_GUIDES');
+      ents += dxfRect(1120, 300, 85, 56, 'MOUNT_GUIDES');
+      // 80mm Fan Cutout Markers on Left & Right Walls
+      ents += dxfCircle(20, 275, 38, 'FAN_CUT');
+      ents += dxfCircle(1380, 335, 38, 'FAN_CUT');
+      return { filename: 'Base_Electronics_Layout_1400x550mm.dxf', content: wrapDXF(ents) };
+    }
+
+    // servoBracket DXF (72 x 44 mm + 40x20mm slot + 4x M3 holes)
     ents += dxfRect(0, 0, 64, 38, 'CUT_OUTER');
     ents += dxfRect(12, 9, 40, 20, 'CUT_INNER');
     [

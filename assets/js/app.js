@@ -170,10 +170,15 @@
           <text x="129" y="80" fill="#7dd3fc" font-size="10" font-weight="bold" text-anchor="middle">Camera 1 (Scan)</text>
           <text x="225" y="168" fill="#f8fafc" font-size="12" font-weight="bold" text-anchor="middle">CONV 1 (50 × 25 cm)</text>
           <text x="225" y="188" fill="#38bdf8" font-size="10.5" text-anchor="middle">Belt 23 cm | +15.0 cm Base (25.0 cm)</text>
-          <!-- Motor 1 + Coupler -->
-          <rect x="292" y="256" width="32" height="40" rx="4" fill="#475569" stroke="#cbd5e1"/>
-          <rect x="302" y="247" width="12" height="10" fill="#3b82f6"/>
-          <text x="308" y="305" fill="#94a3b8" font-size="10" text-anchor="middle">Motor 1 + Coupler</text>
+          <!-- Motor 1 Coaxial Side Shelf + Coupler -->
+          <rect x="292" y="253" width="34" height="44" rx="4" fill="#475569" stroke="#cbd5e1"/>
+          <rect x="303" y="246" width="12" height="9" fill="#3b82f6"/>
+          <text x="309" y="308" fill="#94a3b8" font-size="9.5" text-anchor="middle">Motor 1 (Coaxial)</text>
+          <!-- E-STOP + IR Sensor -->
+          <circle cx="72" cy="278" r="14" fill="#dc2626" stroke="#facc15" stroke-width="3"/>
+          <text x="72" y="303" fill="#fca5a5" font-size="9.5" font-weight="bold" text-anchor="middle">E-STOP</text>
+          <rect x="315" y="250" width="12" height="8" fill="#2563eb"/>
+          <text x="321" y="244" fill="#93c5fd" font-size="9" text-anchor="middle">IR</text>
           <!-- Servo 1 -->
           <rect x="260" y="64" width="52" height="28" rx="4" fill="#dc2626"/>
           <text x="286" y="82" fill="#fff" font-size="10" font-weight="bold" text-anchor="middle">Servo 1</text>
@@ -191,22 +196,22 @@
           <rect x="470" y="122" width="20" height="105" fill="rgba(56,189,248,0.28)" stroke="#38bdf8" stroke-width="1.5"/>
           <text x="480" y="102" fill="#bae6fd" font-size="10" text-anchor="middle">Lip 2</text>
           <!-- Conveyor 2 (60x25cm) -->
-          <rect x="492" y="102" width="322" height="145" rx="4" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
-          <rect x="502" y="112" width="302" height="125" fill="#0f172a" stroke="#475569"/>
-          <text x="653" y="168" fill="#f8fafc" font-size="12" font-weight="bold" text-anchor="middle">CONV 2 (60 × 25 cm)</text>
-          <text x="653" y="188" fill="#34d399" font-size="10.5" text-anchor="middle">Belt 23 cm | +14.6 cm Base (24.6 cm)</text>
-          <!-- Motor 2 + Coupler -->
-          <rect x="768" y="256" width="32" height="40" rx="4" fill="#475569" stroke="#cbd5e1"/>
-          <rect x="778" y="247" width="12" height="10" fill="#3b82f6"/>
-          <text x="784" y="305" fill="#94a3b8" font-size="10" text-anchor="middle">Motor 2 + Coupler</text>
-          <!-- Servo 3 Diverter Gate & Chutes inside 140x55 Base -->
-          <rect x="795" y="160" width="26" height="28" rx="4" fill="#f59e0b"/>
-          <line x1="795" y1="174" x2="765" y2="142" stroke="#fcd34d" stroke-width="4" stroke-linecap="round"/>
-          <text x="808" y="148" fill="#fcd34d" font-size="10" font-weight="bold" text-anchor="middle">Servo 3</text>
-          <polygon points="814,154 868,62 868,125 814,166" fill="rgba(16,185,129,0.28)" stroke="#10b981" stroke-width="2"/>
-          <text x="845" y="96" fill="#6ee7b7" font-size="10" font-weight="bold" text-anchor="middle">VALID</text>
-          <polygon points="814,194 868,286 868,223 814,182" fill="rgba(239,68,68,0.28)" stroke="#ef4444" stroke-width="2"/>
-          <text x="845" y="258" fill="#fca5a5" font-size="10" font-weight="bold" text-anchor="middle">REJECT</text>
+          <rect x="492" y="102" width="302" height="145" rx="4" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+          <rect x="502" y="112" width="282" height="125" fill="#0f172a" stroke="#475569"/>
+          <text x="643" y="168" fill="#f8fafc" font-size="12" font-weight="bold" text-anchor="middle">CONV 2 (60 × 25 cm)</text>
+          <text x="643" y="188" fill="#34d399" font-size="10.5" text-anchor="middle">Belt 23 cm | +14.6 cm Base (24.6 cm)</text>
+          <!-- Motor 2 Coaxial Side Shelf -->
+          <rect x="748" y="253" width="34" height="44" rx="4" fill="#475569" stroke="#cbd5e1"/>
+          <rect x="759" y="246" width="12" height="9" fill="#3b82f6"/>
+          <text x="765" y="308" fill="#94a3b8" font-size="9.5" text-anchor="middle">Motor 2 (Coaxial)</text>
+          <!-- CENTER Servo 3 AFTER Conv 2 + TWO COLLECTION BASES BELOW -->
+          <rect x="810" y="160" width="28" height="28" rx="4" fill="#f59e0b"/>
+          <line x1="810" y1="174" x2="788" y2="150" stroke="#fcd34d" stroke-width="4" stroke-linecap="round"/>
+          <text x="845" y="178" fill="#fcd34d" font-size="10" font-weight="bold">Servo 3 (Center)</text>
+          <rect x="795" y="52" width="70" height="58" rx="5" fill="rgba(16,185,129,0.28)" stroke="#10b981" stroke-width="2"/>
+          <text x="830" y="84" fill="#6ee7b7" font-size="10" font-weight="bold" text-anchor="middle">BASE 1: VALID</text>
+          <rect x="795" y="238" width="70" height="58" rx="5" fill="rgba(239,68,68,0.28)" stroke="#ef4444" stroke-width="2"/>
+          <text x="830" y="270" fill="#fca5a5" font-size="10" font-weight="bold" text-anchor="middle">BASE 2: REJECT</text>
         </svg>`,
     },
     side: {
@@ -273,21 +278,17 @@
     },
     detailB: {
       caption:
-        'التفصيلة B — اللوح الجانبي لتقطيع الليزر DXF (بالمليمتر): طول 500 mm للسير 1 أو 600 mm للسير 2، ارتفاع كلي 165 mm (150 mm + 15 mm Rail)، فتحة 22 mm لبلي 608ZZ، ومجرى شد 15 mm.',
+        'التفصيلة B — اللوح الجانبي المصمت (غير مفرغ) لتقطيع الليزر DXF: طول 500 mm للسير 1 أو 600 mm للسير 2، ارتفاع كلي 165 mm (150 + 15 mm Rail)، فتحة Ø22 mm، ومجرى شد 15 mm.',
       svg: `
-        <svg viewBox="0 0 920 310" direction="ltr" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="التفصيلة B أبعاد اللوح الجانبي لتقطيع الليزر ومجرى الشد">
+        <svg viewBox="0 0 920 310" direction="ltr" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="التفصيلة B أبعاد اللوح الجانبي المصمت لتقطيع الليزر">
           <rect width="920" height="310" fill="#09101d"/>
           <rect x="80" y="65" width="760" height="190" rx="6" fill="#161d2d" stroke="#38bdf8" stroke-width="2"/>
           <line x1="80" y1="94" x2="840" y2="94" stroke="#64748b" stroke-dasharray="6 4"/>
-          <text x="460" y="84" fill="#7dd3fc" font-size="12" font-weight="bold" text-anchor="middle">INTEGRATED GUIDE RAIL (+15 mm above belt)</text>
+          <text x="460" y="84" fill="#7dd3fc" font-size="12" font-weight="bold" text-anchor="middle">SOLID SIDE PLATE (NON-HOLLOWED) + INTEGRATED RAIL (+15 mm)</text>
           <rect x="200" y="108" width="44" height="11" rx="2" fill="#09101d" stroke="#94a3b8"/>
           <rect x="440" y="108" width="44" height="11" rx="2" fill="#09101d" stroke="#94a3b8"/>
           <rect x="680" y="108" width="44" height="11" rx="2" fill="#09101d" stroke="#94a3b8"/>
-          <text x="462" y="136" fill="#cbd5e1" font-size="11" text-anchor="middle">Support Bed Slots (5 mm × 20 mm)</text>
-          <!-- Truss lightening cutouts in 150mm tall frame -->
-          <rect x="240" y="162" width="120" height="65" rx="10" fill="#09101d" stroke="#334155" stroke-width="1.5"/>
-          <rect x="395" y="162" width="120" height="65" rx="10" fill="#09101d" stroke="#334155" stroke-width="1.5"/>
-          <rect x="550" y="162" width="120" height="65" rx="10" fill="#09101d" stroke="#334155" stroke-width="1.5"/>
+          <text x="462" y="136" fill="#cbd5e1" font-size="11" text-anchor="middle">Support Bed Slots (5 mm × 20 mm) — Only Functional Cutouts</text>
           <!-- Drive & Idler -->
           <circle cx="155" cy="158" r="24" fill="#09101d" stroke="#34d399" stroke-width="2.5"/>
           <text x="155" y="200" fill="#6ee7b7" font-size="11" font-weight="bold" text-anchor="middle">Drive: Ø22 mm (608ZZ)</text>
@@ -298,6 +299,61 @@
           <text x="750" y="200" fill="#fcd34d" font-size="11" font-weight="bold" text-anchor="middle">Slot: 15 mm + M5 Bolt</text>
           <text x="460" y="46" fill="#fff" font-size="13" font-weight="bold" text-anchor="middle">500 mm (Conv 1)  |  600 mm (Conv 2)</text>
           <text x="42" y="160" fill="#7dd3fc" font-size="12" font-weight="bold" text-anchor="middle" transform="rotate(-90 42 160)">165 mm Total (150 + 15 Rail)</text>
+        </svg>`,
+    },
+    baseFloorplan: {
+      caption:
+        'المسقط الهندسي لتثبيت وتوزيع الكهرباء والتهوية داخل القاعدة (140 × 55 × 10 سم): تقسيم حراري معزول بين منطقة الباور (يسار) ومنطقة الأردوينو والـ Pi 5 (يمين) مع مروحة سحب ومروحة طرد.',
+      svg: `
+        <svg viewBox="0 0 920 360" direction="ltr" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="المخطط الهندسي لتثبيت الكهرباء والتهوية بالقاعدة 140 في 55 سم">
+          <rect width="920" height="360" fill="#09101d"/>
+          <!-- Outer Base 1400 x 550 mm -->
+          <rect x="40" y="38" width="840" height="285" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+          <text x="460" y="25" fill="#7dd3fc" font-size="12.5" font-weight="bold" text-anchor="middle">BASE INTERIOR FLOORPLAN (1400 × 550 × 100 mm) — EXACT MOUNTING &amp; AIRFLOW</text>
+          <!-- Intake Fan (Left Wall) & Exhaust Fan (Right Wall) -->
+          <rect x="28" y="128" width="16" height="90" rx="3" fill="#0284c7" stroke="#bae6fd"/>
+          <text x="16" y="175" fill="#7dd3fc" font-size="10" font-weight="bold" text-anchor="middle" transform="rotate(-90 16 175)">80mm INTAKE FAN</text>
+          <path d="M 48 173 L 105 173" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="4 3"/>
+          <rect x="876" y="96" width="16" height="90" rx="3" fill="#ea580c" stroke="#fed7aa"/>
+          <text x="905" y="142" fill="#fdba74" font-size="10" font-weight="bold" text-anchor="middle" transform="rotate(-90 905 142)">80mm EXHAUST FAN</text>
+          <path d="M 825 142 L 872 142" stroke="#f97316" stroke-width="2.5" stroke-dasharray="4 3"/>
+          <!-- AC 220V + Fuse + E-STOP -->
+          <rect x="65" y="54" width="76" height="44" rx="4" fill="#1e293b" stroke="#94a3b8"/>
+          <text x="103" y="75" fill="#fff" font-size="10" font-weight="bold" text-anchor="middle">AC 220V</text>
+          <text x="103" y="90" fill="#cbd5e1" font-size="9" text-anchor="middle">+ 10A Fuse</text>
+          <circle cx="95" cy="285" r="20" fill="#dc2626" stroke="#facc15" stroke-width="3"/>
+          <text x="95" y="289" fill="#fff" font-size="9.5" font-weight="bold" text-anchor="middle">E-STOP</text>
+          <!-- Zone 1: 12V 20A SMPS -->
+          <rect x="135" y="120" width="145" height="98" rx="4" fill="#334155" stroke="#cbd5e1" stroke-width="2"/>
+          <text x="207" y="160" fill="#fff" font-size="12" font-weight="bold" text-anchor="middle">12V 20A SMPS</text>
+          <text x="207" y="178" fill="#7dd3fc" font-size="10" text-anchor="middle">215 × 115 × 50 mm</text>
+          <text x="207" y="196" fill="#cbd5e1" font-size="9.5" text-anchor="middle">X=26 cm | M4 Bolts</text>
+          <!-- Zone 2: Buck 5V + L298N + Turntable Driver + Busbar -->
+          <rect x="310" y="142" width="76" height="58" rx="4" fill="#1e3a8a" stroke="#60a5fa"/>
+          <text x="348" y="168" fill="#fff" font-size="10.5" font-weight="bold" text-anchor="middle">Buck 5V/5A</text>
+          <text x="348" y="185" fill="#bfdbfe" font-size="9" text-anchor="middle">X=50 cm</text>
+          <rect x="405" y="140" width="72" height="62" rx="4" fill="#7f1d1d" stroke="#f87171"/>
+          <text x="441" y="168" fill="#fff" font-size="10.5" font-weight="bold" text-anchor="middle">L298N</text>
+          <text x="441" y="185" fill="#fecaca" font-size="9" text-anchor="middle">X=66 cm</text>
+          <rect x="492" y="144" width="60" height="54" rx="4" fill="#581c87" stroke="#c084fc"/>
+          <text x="522" y="168" fill="#fff" font-size="9.5" font-weight="bold" text-anchor="middle">TT Driver</text>
+          <text x="522" y="185" fill="#e9d5ff" font-size="9" text-anchor="middle">X=80 cm</text>
+          <rect x="310" y="255" width="205" height="32" rx="4" fill="#1e293b" stroke="#f59e0b"/>
+          <text x="412" y="275" fill="#fcd34d" font-size="10.5" font-weight="bold" text-anchor="middle">Common GND &amp; Power Busbar (X=58 cm)</text>
+          <!-- Thermal Isolation Baffle -->
+          <rect x="568" y="54" width="8" height="252" fill="#f59e0b"/>
+          <text x="562" y="180" fill="#fcd34d" font-size="10" font-weight="bold" text-anchor="middle" transform="rotate(-90 562 180)">THERMAL / EMI BAFFLE (X=87 cm)</text>
+          <!-- Zone 3 & 4: Arduino Mega 2560 + Raspberry Pi 5 -->
+          <rect x="598" y="158" width="112" height="62" rx="4" fill="#115e59" stroke="#2dd4bf" stroke-width="1.5"/>
+          <text x="654" y="185" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">Arduino Mega 2560</text>
+          <text x="654" y="203" fill="#99f6e4" font-size="9.5" text-anchor="middle">X=98 cm | M3 Standoffs</text>
+          <rect x="730" y="72" width="115" height="72" rx="4" fill="#14532d" stroke="#4ade80" stroke-width="2"/>
+          <text x="787" y="100" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">Raspberry Pi 5 (8GB)</text>
+          <text x="787" y="117" fill="#86efac" font-size="9.5" text-anchor="middle">+ Active Cooler + 27W PD</text>
+          <text x="787" y="133" fill="#bbf7d0" font-size="9" text-anchor="middle">X=116 cm | M2.5 Standoffs</text>
+          <!-- Front Louvers -->
+          <rect x="260" y="314" width="240" height="12" fill="#334155" stroke="#94a3b8"/>
+          <text x="380" y="344" fill="#94a3b8" font-size="10.5" text-anchor="middle">Front Control Panel (Voltmeters 12V / 5.5V + Rocker Switch + Cooling Louvers)</text>
         </svg>`,
     },
   };

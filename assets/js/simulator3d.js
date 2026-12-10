@@ -1,40 +1,37 @@
 /* ==========================================================================
-   PHARMASORT v3.0 — Hyper-Detailed CAD Studio 3D Simulator (Three.js)
-   1 Three.js unit = 1 cm (Exact Updated Proportions)
-   - Enclosed Lower Base & Electronics Cabinet: 140 × 55 × 10.0 cm
-     Full 3D Electronics: 12V SMPS PSU, Buck Converter 5V/5A, L298N Driver,
-     Arduino Mega/Uno, Terminal Busbar & 3D Color-Coded Wiring Harnesses!
-   - Conveyor 1 (Input): 50 × 25 cm (Belt 23 cm), Height = 15.0 cm above base (25.0 cm total)
-     + Overhead Scanner Camera 1 & 5000K LED + Servo 1 (MG996R 40x20mm) + Slip Lip 1
-   - Turntable (Team 3): Ø 20 cm, Height = 14.8 cm above base (24.8 cm total, -2 mm)
-     + Dual-Camera Arch + Servo 2 (Added, foam-tipped 20cm arm) + Slip Lip 2
-   - Conveyor 2 (Output): 60 × 25 cm (Belt 23 cm), Height = 14.6 cm above base (24.6 cm total, -2 mm)
-     + Servo 3 Diverter Gate + Green/Red 3mm Chutes landing on 140×55 cm base
+   PHARMASORT v3.0 — Ultra-Detailed Precision CAD 3D Simulator (Three.js)
+   1 Three.js unit = 1 cm (Exact Physical Proportions)
+   - Solid Side Plates (Non-hollowed, only functional Ø22mm, 15mm slot, 5x20mm bed slots)
+   - Coaxial Side-Mounted GB37-520 Motors with rigid L-Bracket & Shelf + Spinning Coupler/Shaft
+   - Center Sorting Servo 3 AFTER Conveyor 2 (swings Left/Right) + Two Collection Bases Below
+   - Enclosed 140 x 55 x 10.0 cm Base with Thermal Baffle, Intake/Exhaust Fans, Ventilation Slots,
+     AC Inlet + E-STOP, 12V 20A SMPS, Buck 5V/5A, L298N, Turntable Driver, Common GND Busbar,
+     Arduino Mega 2560, Raspberry Pi 5 (8GB + Active Cooler + 27W PD), and Full 3D Cable Harness
    ========================================================================== */
 
 (function () {
   'use strict';
 
   const PART_INFO = {
-    all: 'النظام الكامل بمقياس حقيقي 1:1 سم: القاعدة المغلقة (140×55×10 سم) وفوقها السير 1 (50×25 سم، ارتفاع 15 سم) ← الصينية (14.8 سم) ← السير 2 (60×25 سم، ارتفاع 14.6 سم).',
+    all: 'النظام الكامل بمقياس 1:1 سم: القاعدة المغلقة (140×55×10 سم) وفوقها السير 1 (50×25 سم، ارتفاع 15 سم) ← الصينية (14.8 سم) ← السير 2 (60×25 سم، ارتفاع 14.6 سم) ← سيرفو الفرز الأوسط وقاعدتا التجميع.',
     conv1:
-      'السير 1 (الإدخال): طول 50 سم × عرض 25 سم (حزام 23 سم)، ارتفاعه 15.0 سم فوق القاعدة المغلقة (25.0 سم من الترابيزة) + حواف 1.5 سم + كاميرا المسح العلوية الأولى.',
+      'السير 1 (50×25 سم): ألواح جانبية مصمتة غير مفرغة بارتفاع 15 سم فوق القاعدة + حافة 1.5 سم، بكرات PVC 23.2 سم، وموتور GB37-520 مثبت بزاوية L-Bracket على رف جانبي متحد المحور مع البكرة.',
     conv2:
-      'السير 2 (الإخراج): طول 60 سم × عرض 25 سم (حزام 23 سم)، ارتفاعه 14.6 سم فوق القاعدة (24.6 سم من الترابيزة، -2 مم عن الصينية) ليعطي AI وقت الفرز.',
+      'السير 2 (60×25 سم): ألواح جانبية مصمتة بارتفاع 14.6 سم فوق القاعدة + حافة 1.5 سم، ينتهي عند سيرفو الفرز الأوسط الذي يوجه العلبة يميناً أو يساراً نحو القاعدتين السفليتين.',
     turntable:
-      'الصينية الدوارة وقوس الكاميرات (تيم 3): قطر 20 سم، ارتفاع 14.8 سم فوق القاعدة (24.8 سم إجمالي، -2 مم عن السير 1) مع كاميرا علوية وجانبية وإضاءة LED 5000K.',
+      'الصينية الدوارة وقوس الكاميرات: قطر 20 سم، ارتفاع 14.8 سم فوق القاعدة، مع كاميرا علوية (Logitech C920/C922) وكاميرا جانبية (Pi Camera Module 3 CSI) وإضاءة 5000K.',
     rollers:
-      'البكرات العريضة والأعمدة: مواسير PVC 1.25 بوصة (Ø 4.0 سم × 23.2 سم) بفلانشتين داخليتين لسنترة عمود صلب 8 مم (طول 29 سم) داخل رولمان بلي 608ZZ.',
+      'البكرات والأعمدة: مواسير PVC 1.25 بوصة (23.2 سم) بفلانشتين داخليتين وعمود 8 مم (29 سم) يبرز من الجنب داخل بلي 608ZZ ليرتبط مباشرة بالكابلنج.',
     motors:
-      'المواتير والكابلنج: 2 موتور 12V DC جيربوكس GB37-520 مثبتان بزاوية L-Bracket خارج الهيكل وكابلنج 6→8 مم، متصلان بسلك طاقة مباشر من درايفر L298N.',
+      'المواتير المثبتة بالجنب: 2 موتور 12V GB37-520 مثبتان أفقياً بزاوية L-Bracket + 6 مسامير M3 + رف تثبيت جانبي متصل باللوح، متحدان تماماً على محور عمود البكرة عبر الكابلنج.',
     servos:
-      'السيرفوهات الـ 3 (MG996R): في فتحات 40×20 مم مع هورن 25T وأسلاك PWM ثلاثية؛ سيرفو 1 بنهاية السير 1، سيرفو 2 بجانب الصينية، وسيرفو 3 لبوابة الفرز.',
+      'السيرفوهات الـ 3 (MG996R) في فتحات 40×20 مم: سيرفو 1 وسيرفو 2 بمدى حركة 90° كامل، وسيرفو 3 في المنتصف بعد نهاية السير 2 يتحرك يميناً وشمالاً فوق قاعدتي الفرز.',
     lips:
-      'شفاه الانزلاق والزحاليق: شفتان أكريليك شفاف 1.5 مم بعرض 22 سم لسد الفجوة الميتة (28 مم) + زحليقتان 3 مم (خضراء سليم / حمراء منتهي) تنحدران لسطح القاعدة.',
+      'شفتا الانزلاق وقاعدتا الفرز: شفتان 1.5 مم مشطوفتان لسد فجوة الـ 28 مم + قاعدتا تجميع بعد السير 2 (يسار: سليم أخضر / يمين: منتهي أحمر).',
     tensioner:
-      'نظام الشدّاد (M5 Tensioner): مجرى بيضاوي 15 مم في طرف البكرة الحرة مع بلوك شدّاد وبلي 608ZZ ومسمار M5 طويل لضبط استقامة الحزام العريض (23 سم).',
+      'نظام الشدّاد (M5 Tensioner): مجرى بيضاوي 15 مم في نهاية البكرة الحرة مع مسمار M5 وصامولة لضبط استقامة الحزام العريض (23 سم).',
     electronics:
-      'القاعدة والكنترول (تيم 4 أمير + زياد): 12V 20A SMPS + Raspberry Pi 5 (8GB) بمبرد نشط + Arduino Mega 2560 + Buck 5V/5A + L298N + زر طوارئ E-STOP.',
+      'التخطيط الكامل لقاعدة الكهرباء (140×55×10 سم): عزل حراري بين قسم الباور (AC + E-STOP + 12V 20A SMPS + Buck + L298N) وقسم الكنترول (Mega 2560 + Raspberry Pi 5)، مع مروحة سحب ومروحة طرد وفتحات تهوية.',
   };
 
   function createBeltTexture() {
@@ -44,11 +41,10 @@
     const ctx = canvas.getContext('2d');
     ctx.fillStyle = '#12151c';
     ctx.fillRect(0, 0, 512, 256);
-    ctx.fillStyle = '#1b202b';
+    ctx.fillStyle = '#1d222e';
     for (let x = 0; x < 512; x += 20) {
       ctx.fillRect(x, 0, 7, 256);
     }
-    // Fine longitudinal ribs for wide 23cm industrial PVC belt
     ctx.fillStyle = 'rgba(255,255,255,0.03)';
     for (let y = 0; y < 256; y += 8) {
       ctx.fillRect(0, y, 512, 1);
@@ -66,7 +62,7 @@
     canvas.height = 512;
     const ctx = canvas.getContext('2d');
     ctx.clearRect(0, 0, 512, 512);
-    ctx.strokeStyle = 'rgba(186, 230, 253, 0.5)';
+    ctx.strokeStyle = 'rgba(186, 230, 253, 0.55)';
     ctx.lineWidth = 4;
     ctx.beginPath();
     ctx.arc(256, 256, 244, 0, Math.PI * 2);
@@ -157,8 +153,8 @@
     return sprite;
   }
 
-  // Extruded Laser-Cut Side Plate (Height = 15.0cm body + 1.5cm rail = 16.5cm)
-  // With Ø22mm bearing hole, 15mm oval tensioner slot, 3 Support Bed slots, and Truss Cutouts!
+  // SOLID Side Plate (NON-HOLLOWED / مش مفرغ)
+  // Only functional holes: Ø22mm drive bearing hole, 15mm oval tensioner slot, 3x(5x20mm) Support Bed slots
   function createSidePlateGeometry(length, bodyHeight, railHeight, thickness) {
     const totalH = bodyHeight + railHeight; // 16.5cm (Conv1) or 16.1cm (Conv2)
     const halfL = length / 2;
@@ -207,28 +203,6 @@
       shape.holes.push(tabHole);
     });
 
-    // 4. Truss / Lightening Architectural Cutouts in the 15cm Tall Frame!
-    const bayCount = length > 55 ? 4 : 3;
-    const baySpan = (length - 16) / bayCount;
-    for (let i = 0; i < bayCount; i++) {
-      const cx = -length / 2 + 8 + baySpan * (i + 0.5);
-      const bw = baySpan - 3.6;
-      const bh = 6.2;
-      const by = 2.6;
-      const cut = new THREE.Path();
-      const cr = 0.9;
-      cut.moveTo(cx - bw / 2 + cr, by);
-      cut.lineTo(cx + bw / 2 - cr, by);
-      cut.quadraticCurveTo(cx + bw / 2, by, cx + bw / 2, by + cr);
-      cut.lineTo(cx + bw / 2, by + bh - cr);
-      cut.quadraticCurveTo(cx + bw / 2, by + bh, cx + bw / 2 - cr, by + bh);
-      cut.lineTo(cx - bw / 2 + cr, by + bh);
-      cut.quadraticCurveTo(cx - bw / 2, by + bh, cx - bw / 2, by + bh - cr);
-      cut.lineTo(cx - bw / 2, by + cr);
-      cut.quadraticCurveTo(cx - bw / 2, by, cx - bw / 2 + cr, by);
-      shape.holes.push(cut);
-    }
-
     const geo = new THREE.ExtrudeGeometry(shape, {
       depth: thickness,
       bevelEnabled: true,
@@ -273,7 +247,7 @@
     const height = container.clientHeight || 540;
 
     const camera = new THREE.PerspectiveCamera(38, width / height, 0.5, 600);
-    camera.position.set(16, 72, 134);
+    camera.position.set(18, 72, 134);
 
     let renderer;
     try {
@@ -294,16 +268,16 @@
     controls.enableDamping = true;
     controls.dampingFactor = 0.06;
     controls.target.set(0, 17, 0);
-    controls.minDistance = 30;
-    controls.maxDistance = 220;
+    controls.minDistance = 28;
+    controls.maxDistance = 225;
     controls.maxPolarAngle = Math.PI / 2 - 0.02;
 
     // Studio Lighting
-    const hemiLight = new THREE.HemisphereLight(0xf1f5f9, 0x0f172a, 0.78);
+    const hemiLight = new THREE.HemisphereLight(0xf1f5f9, 0x0f172a, 0.82);
     scene.add(hemiLight);
 
-    const keyLight = new THREE.DirectionalLight(0xffffff, 1.2);
-    keyLight.position.set(42, 105, 75);
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.25);
+    keyLight.position.set(42, 105, 78);
     keyLight.castShadow = true;
     keyLight.shadow.mapSize.set(2048, 2048);
     keyLight.shadow.camera.near = 10;
@@ -314,11 +288,11 @@
     keyLight.shadow.camera.bottom = -75;
     scene.add(keyLight);
 
-    const fillLight = new THREE.DirectionalLight(0x38bdf8, 0.48);
+    const fillLight = new THREE.DirectionalLight(0x38bdf8, 0.5);
     fillLight.position.set(-75, 55, -55);
     scene.add(fillLight);
 
-    // Lab Table & Metric Grid
+    // Table Surface
     const tableMesh = new THREE.Mesh(
       new THREE.PlaneGeometry(240, 150),
       new THREE.MeshStandardMaterial({ color: 0x0d1524, roughness: 0.88, metalness: 0.08 })
@@ -331,9 +305,8 @@
     grid.position.y = 0.02;
     scene.add(grid);
 
-    // Materials
     const mats = {
-      frame: new THREE.MeshStandardMaterial({ color: 0x151922, roughness: 0.56, metalness: 0.14 }),
+      frame: new THREE.MeshStandardMaterial({ color: 0x151922, roughness: 0.54, metalness: 0.14 }),
       supportBed: new THREE.MeshStandardMaterial({ color: 0x1f2532, roughness: 0.72, metalness: 0.1 }),
       baseShell: new THREE.MeshStandardMaterial({
         color: 0x1b2434,
@@ -349,45 +322,46 @@
         transparent: false,
         opacity: 1,
       }),
+      baffle: new THREE.MeshStandardMaterial({ color: 0xf59e0b, transparent: true, opacity: 0.55, roughness: 0.4 }),
       aluminumTrim: new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.3, metalness: 0.85 }),
       pvc: new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.45, metalness: 0.06 }),
       centeringDisc: new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.65 }),
       steel: new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.22, metalness: 0.9 }),
       bearingOuter: new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.28, metalness: 0.88 }),
       bearingShield: new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.35, metalness: 0.82 }),
-      coupler: new THREE.MeshStandardMaterial({ color: 0x2563eb, roughness: 0.32, metalness: 0.72 }),
+      coupler: new THREE.MeshStandardMaterial({ color: 0x2563eb, roughness: 0.3, metalness: 0.75 }),
       motorBody: new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.42, metalness: 0.72 }),
-      motorGearbox: new THREE.MeshStandardMaterial({ color: 0xd1d5db, roughness: 0.3, metalness: 0.85 }),
+      motorGearbox: new THREE.MeshStandardMaterial({ color: 0xd1d5db, roughness: 0.28, metalness: 0.86 }),
       brass: new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.35, metalness: 0.85 }),
       copper: new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.35, metalness: 0.75 }),
-      bracket: new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.55, metalness: 0.45 }),
+      bracket: new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.52, metalness: 0.5 }),
       servoBody: new THREE.MeshStandardMaterial({ color: 0x18181b, roughness: 0.5, metalness: 0.15 }),
       servoHorn: new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.25, metalness: 0.85 }),
       foamTip: new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.92 }),
       slipLip: new THREE.MeshPhysicalMaterial({
         color: 0xe0f2fe,
         transparent: true,
-        opacity: 0.58,
+        opacity: 0.6,
         roughness: 0.08,
         metalness: 0.05,
       }),
       chuteGreen: new THREE.MeshStandardMaterial({
         color: 0x10b981,
         transparent: true,
-        opacity: 0.8,
+        opacity: 0.82,
         roughness: 0.24,
       }),
       chuteRed: new THREE.MeshStandardMaterial({
         color: 0xef4444,
         transparent: true,
-        opacity: 0.8,
+        opacity: 0.82,
         roughness: 0.24,
       }),
       turntableDisc: new THREE.MeshStandardMaterial({
         map: createTurntableTexture(),
         color: 0xcbd5e1,
         transparent: true,
-        opacity: 0.74,
+        opacity: 0.76,
         roughness: 0.16,
         metalness: 0.18,
       }),
@@ -400,6 +374,7 @@
       pcbBlue: new THREE.MeshStandardMaterial({ color: 0x1d4ed8, roughness: 0.45, metalness: 0.2 }),
       pcbRed: new THREE.MeshStandardMaterial({ color: 0xb91c1c, roughness: 0.45, metalness: 0.2 }),
       pcbTeal: new THREE.MeshStandardMaterial({ color: 0x0f766e, roughness: 0.45, metalness: 0.2 }),
+      pcbPurple: new THREE.MeshStandardMaterial({ color: 0x7e22ce, roughness: 0.45, metalness: 0.2 }),
     };
 
     const explodables = [];
@@ -408,13 +383,13 @@
     }
 
     // =========================================================================
-    // 1. ENCLOSED LOWER BASE & FULL 3D ELECTRONICS (140 x 55 x 10.0 cm)
+    // 1. ENCLOSED LOWER BASE (140 x 55 x 10.0 cm) + VENTILATION + ALL HARDWARE
     // =========================================================================
     const baseGroup = new THREE.Group();
     const baseW = 140;
     const baseD = 55;
 
-    // 4 Heavy Rubber Feet (Y: 0 -> 0.4 cm)
+    // 4 Rubber Feet (0 -> 0.4 cm)
     [
       [-64, -23],
       [64, -23],
@@ -426,23 +401,30 @@
       baseGroup.add(foot);
     });
 
-    // Enclosed Cabinet Shell (Y: 0.4 -> 9.6 cm)
-    const cabinet = new THREE.Mesh(new THREE.BoxGeometry(baseW, 9.2, baseD), mats.baseShell);
-    cabinet.position.set(0, 5.0, 0);
-    cabinet.castShadow = true;
-    cabinet.receiveShadow = true;
-    baseGroup.add(cabinet);
+    // Bottom Floor Plate (Y: 0.4 -> 0.9 cm)
+    const floorPlate = new THREE.Mesh(new THREE.BoxGeometry(baseW, 0.5, baseD), mats.baseShell);
+    floorPlate.position.set(0, 0.65, 0);
+    floorPlate.receiveShadow = true;
+    baseGroup.add(floorPlate);
 
-    // Top Deck Plate (Y: 9.6 -> 10.0 cm exact!)
-    const topDeck = new THREE.Mesh(
-      new THREE.BoxGeometry(baseW + 0.5, 0.4, baseD + 0.5),
-      mats.baseTopDeck
-    );
+    // Side & End Walls (translucent when X-ray is active so interior electronics are crystal clear)
+    const frontWall = new THREE.Mesh(new THREE.BoxGeometry(baseW, 8.7, 0.5), mats.baseShell);
+    frontWall.position.set(0, 5.25, baseD / 2 - 0.25);
+    const backWall = new THREE.Mesh(new THREE.BoxGeometry(baseW, 8.7, 0.5), mats.baseShell);
+    backWall.position.set(0, 5.25, -baseD / 2 + 0.25);
+    const leftWall = new THREE.Mesh(new THREE.BoxGeometry(0.5, 8.7, baseD - 1), mats.baseShell);
+    leftWall.position.set(-baseW / 2 + 0.25, 5.25, 0);
+    const rightWall = new THREE.Mesh(new THREE.BoxGeometry(0.5, 8.7, baseD - 1), mats.baseShell);
+    rightWall.position.set(baseW / 2 - 0.25, 5.25, 0);
+    baseGroup.add(frontWall, backWall, leftWall, rightWall);
+
+    // Top Deck Plate (Y: 9.6 -> 10.0 cm)
+    const topDeck = new THREE.Mesh(new THREE.BoxGeometry(baseW + 0.5, 0.4, baseD + 0.5), mats.baseTopDeck);
     topDeck.position.set(0, 9.8, 0);
     topDeck.receiveShadow = true;
     baseGroup.add(topDeck);
 
-    // Brushed Aluminum Corner Profiles
+    // Aluminum Corner Pillars
     [
       [-69.5, -27.0],
       [69.5, -27.0],
@@ -454,50 +436,70 @@
       baseGroup.add(pillar);
     });
 
-    // Front Control & Telemetry Panel (+Z = 27.5 cm)
-    const frontPanel = new THREE.Mesh(new THREE.BoxGeometry(38, 6.4, 0.4), mats.frame);
+    // Side Cooling Fans (80x80mm Intake Fan on Left Wall + 80x80mm Exhaust Fan on Right Wall)
+    const fanSpinners = [];
+    function buildCoolingFan(xPos, zPos, rotY, isIntake) {
+      const fGrp = new THREE.Group();
+      fGrp.position.set(xPos, 5.2, zPos);
+      fGrp.rotation.y = rotY;
+      const frame = new THREE.Mesh(new THREE.BoxGeometry(7.6, 7.6, 1.4), mats.servoBody);
+      const ring = new THREE.Mesh(
+        new THREE.CylinderGeometry(3.4, 3.4, 1.5, 24).rotateX(Math.PI / 2),
+        mats.aluminumTrim
+      );
+      const rotor = new THREE.Group();
+      for (let i = 0; i < 5; i++) {
+        const blade = new THREE.Mesh(
+          new THREE.BoxGeometry(0.9, 2.8, 0.2),
+          new THREE.MeshStandardMaterial({ color: isIntake ? 0x38bdf8 : 0xf97316 })
+        );
+        const ang = (i * Math.PI * 2) / 5;
+        blade.position.set(Math.cos(ang) * 1.5, Math.sin(ang) * 1.5, 0);
+        blade.rotation.z = ang + 0.35;
+        rotor.add(blade);
+      }
+      rotor.position.z = 0.2;
+      fanSpinners.push(rotor);
+      fGrp.add(frame, ring, rotor);
+      baseGroup.add(fGrp);
+    }
+    buildCoolingFan(-69.8, 0, Math.PI / 2, true); // Intake Fan on Left (SMPS side)
+    buildCoolingFan(69.8, -6, -Math.PI / 2, false); // Exhaust Fan on Right (Pi 5 side)
+
+    // Front Control Panel (+Z = 27.5) with Voltmeters, Power Switch & Louvered Vents
+    const frontPanel = new THREE.Mesh(new THREE.BoxGeometry(40, 6.4, 0.4), mats.frame);
     frontPanel.position.set(-10, 5.0, baseD / 2 + 0.15);
     baseGroup.add(frontPanel);
 
-    // Main Power Rocker Switch (Green Glow) + Digital Voltmeter Screens
     const pwrSwitch = new THREE.Mesh(
       new THREE.BoxGeometry(2.4, 1.6, 0.4),
       new THREE.MeshBasicMaterial({ color: 0x10b981 })
     );
-    pwrSwitch.position.set(-25, 5.0, baseD / 2 + 0.35);
+    pwrSwitch.position.set(-26, 5.0, baseD / 2 + 0.35);
 
     const volt12Screen = new THREE.Mesh(
       new THREE.PlaneGeometry(4.4, 2.2),
       new THREE.MeshBasicMaterial({ map: createVoltDisplayTexture('12.0V', '#38bdf8') })
     );
-    volt12Screen.position.set(-18, 5.8, baseD / 2 + 0.38);
+    volt12Screen.position.set(-19, 5.8, baseD / 2 + 0.38);
 
     const volt5Screen = new THREE.Mesh(
       new THREE.PlaneGeometry(4.4, 2.2),
       new THREE.MeshBasicMaterial({ map: createVoltDisplayTexture('5.5V', '#fb923c') })
     );
-    volt5Screen.position.set(-18, 3.4, baseD / 2 + 0.38);
+    volt5Screen.position.set(-19, 3.4, baseD / 2 + 0.38);
 
-    // 40x40mm Cooling Fan Grille on front panel
-    const fanFrame = new THREE.Mesh(new THREE.BoxGeometry(4.2, 4.2, 0.35), mats.motorBody);
-    fanFrame.position.set(3, 5.0, baseD / 2 + 0.32);
-    const fanHub = new THREE.Mesh(
-      new THREE.CylinderGeometry(1.7, 1.7, 0.4, 20).rotateX(Math.PI / 2),
-      mats.servoBody
-    );
-    fanHub.position.set(3, 5.0, baseD / 2 + 0.36);
+    baseGroup.add(pwrSwitch, volt12Screen, volt5Screen);
 
-    baseGroup.add(pwrSwitch, volt12Screen, volt5Screen, fanFrame, fanHub);
-
-    for (let i = 0; i < 6; i++) {
-      const vent = new THREE.Mesh(new THREE.BoxGeometry(1.0, 4.2, 0.22), mats.aluminumTrim);
-      vent.position.set(-11 + i * 1.9, 5.0, baseD / 2 + 0.32);
+    for (let i = 0; i < 8; i++) {
+      const vent = new THREE.Mesh(new THREE.BoxGeometry(0.9, 4.4, 0.22), mats.aluminumTrim);
+      vent.position.set(-12 + i * 2.0, 5.0, baseD / 2 + 0.32);
       baseGroup.add(vent);
     }
 
-    // E-STOP Emergency Mushroom Button on top-front-left of 140x55 Base!
+    // E-STOP Emergency Button on Front-Left top of Base
     const estopGroup = new THREE.Group();
-    estopGroup.position.set(-58, 10.0, 22.5);
+    estopGroup.position.set(-60, 10.0, 22.0);
     const estopBox = new THREE.Mesh(new THREE.BoxGeometry(5.2, 2.2, 5.2), mats.servoBody);
     estopBox.position.y = 1.1;
     const estopYellow = new THREE.Mesh(
@@ -514,27 +516,32 @@
     baseGroup.add(estopGroup);
 
     // -------------------------------------------------------------------------
-    // FULL 3D ELECTRONICS & WIRING HARNESSES INSIDE THE 140x55x10cm BASE!
+    // FULL 3D ELECTRONICS LAYOUT INSIDE THE 140x55x10cm BASE (Exact Zones)
     // -------------------------------------------------------------------------
     const electronicsGroup = new THREE.Group();
 
-    // A) 12V 20A Perforated Metal SMPS Power Supply (-45, Y, +6)
+    // AC 220V Inlet Socket + 10A Fuse Block (Rear-Left X=-62, Z=-18)
+    const acInlet = new THREE.Mesh(new THREE.BoxGeometry(4.5, 3.2, 4.0), mats.servoBody);
+    acInlet.position.set(-62, 2.5, -18);
+    electronicsGroup.add(acInlet);
+
+    // Zone 1: 12V 20A SMPS Power Supply (X=-44, Z=+4) on M4 mounts
     const psuGroup = new THREE.Group();
-    psuGroup.position.set(-45, 2.8, 6);
-    const psuBody = new THREE.Mesh(new THREE.BoxGeometry(20.0, 4.8, 11.0), mats.aluminumTrim);
-    const psuTerm = new THREE.Mesh(new THREE.BoxGeometry(2.0, 1.8, 9.5), mats.chuteGreen);
-    psuTerm.position.set(10.3, -0.8, 0);
+    psuGroup.position.set(-44, 3.4, 4);
+    const psuBody = new THREE.Mesh(new THREE.BoxGeometry(21.5, 5.0, 11.5), mats.aluminumTrim);
+    const psuTerm = new THREE.Mesh(new THREE.BoxGeometry(2.0, 1.8, 10.0), mats.chuteGreen);
+    psuTerm.position.set(11.0, -0.8, 0);
     const psuLed = new THREE.Mesh(
       new THREE.SphereGeometry(0.4, 12, 12),
       new THREE.MeshBasicMaterial({ color: 0x38bdf8 })
     );
-    psuLed.position.set(10.0, 1.5, 3.4);
+    psuLed.position.set(10.8, 1.6, 3.5);
     psuGroup.add(psuBody, psuTerm, psuLed);
     electronicsGroup.add(psuGroup);
 
-    // B) 5V-6V / 5A Buck Converter (XL4015 Step-Down) (-18, Y, +8)
+    // Zone 2A: Buck Converter 5V-6V / 5A (XL4015) (X=-20, Z=+10)
     const buckGroup = new THREE.Group();
-    buckGroup.position.set(-18, 1.2, 8);
+    buckGroup.position.set(-20, 1.3, 10);
     const buckPcb = new THREE.Mesh(new THREE.BoxGeometry(8.5, 0.4, 5.2), mats.pcbBlue);
     const buckCoil = new THREE.Mesh(
       new THREE.TorusGeometry(1.0, 0.42, 12, 24).rotateX(Math.PI / 2),
@@ -547,14 +554,12 @@
     buckCap1.position.set(-3.4, 1.1, 1.4);
     const buckCap2 = new THREE.Mesh(new THREE.CylinderGeometry(0.65, 0.65, 1.8, 16), mats.servoBody);
     buckCap2.position.set(3.2, 1.1, 1.4);
-    const buckTrimPot = new THREE.Mesh(new THREE.BoxGeometry(1.1, 1.0, 0.8), mats.coupler);
-    buckTrimPot.position.set(1.2, 0.7, 1.6);
-    buckGroup.add(buckPcb, buckCoil, buckSink, buckCap1, buckCap2, buckTrimPot);
+    buckGroup.add(buckPcb, buckCoil, buckSink, buckCap1, buckCap2);
     electronicsGroup.add(buckGroup);
 
-    // C) L298N Dual H-Bridge Motor Driver (+2, Y, +8)
+    // Zone 2B: L298N Dual H-Bridge Motor Driver for Conveyor 1 & 2 (X=-4, Z=+10)
     const l298Group = new THREE.Group();
-    l298Group.position.set(2, 1.2, 8);
+    l298Group.position.set(-4, 1.3, 10);
     const l298Pcb = new THREE.Mesh(new THREE.BoxGeometry(6.8, 0.4, 6.8), mats.pcbRed);
     const l298Sink = new THREE.Mesh(new THREE.BoxGeometry(3.8, 2.8, 2.0), mats.servoBody);
     l298Sink.position.set(0, 1.6, -1.6);
@@ -565,80 +570,78 @@
     l298Group.add(l298Pcb, l298Sink, l298TermL, l298TermR);
     electronicsGroup.add(l298Group);
 
-    // D) Arduino Mega 2560 Controller (+20, Y, +8)
+    // Zone 2C: Turntable Motor Driver Module (ULN2003 / L298N #2) (X=+10, Z=+10)
+    const ttDrvGroup = new THREE.Group();
+    ttDrvGroup.position.set(10, 1.3, 10);
+    const ttDrvPcb = new THREE.Mesh(new THREE.BoxGeometry(5.6, 0.4, 5.6), mats.pcbPurple);
+    const ttDrvChip = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.8, 2.6), mats.servoBody);
+    ttDrvChip.position.y = 0.6;
+    ttDrvGroup.add(ttDrvPcb, ttDrvChip);
+    electronicsGroup.add(ttDrvGroup);
+
+    // Thermal & EMI Isolation Baffle separating Power Bay from Control/Compute Bay (X=+17)
+    const thermalBaffle = new THREE.Mesh(new THREE.BoxGeometry(0.5, 7.2, 46), mats.baffle);
+    thermalBaffle.position.set(17, 4.5, 0);
+    electronicsGroup.add(thermalBaffle);
+
+    // Zone 3: Arduino Mega 2560 on Brass Standoffs (X=+28, Z=+10)
     const ardGroup = new THREE.Group();
-    ardGroup.position.set(20, 1.2, 8);
+    ardGroup.position.set(28, 1.5, 10);
     const ardPcb = new THREE.Mesh(new THREE.BoxGeometry(11.2, 0.4, 5.8), mats.pcbTeal);
     const ardUsb = new THREE.Mesh(new THREE.BoxGeometry(1.8, 1.3, 1.6), mats.aluminumTrim);
     ardUsb.position.set(-4.8, 0.85, -1.5);
     const ardChip = new THREE.Mesh(new THREE.BoxGeometry(2.0, 0.4, 2.0), mats.servoBody);
-    ardChip.position.set(0, 0.4, 0);
     const ardMegaHeader = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.7, 4.8), mats.servoBody);
     ardMegaHeader.position.set(4.5, 0.55, 0);
-    const ardLed = new THREE.Mesh(
-      new THREE.SphereGeometry(0.32, 10, 10),
-      new THREE.MeshBasicMaterial({ color: 0x10b981 })
-    );
-    ardLed.position.set(3.0, 0.5, 1.5);
-    ardGroup.add(ardPcb, ardUsb, ardChip, ardMegaHeader, ardLed);
+    ardGroup.add(ardPcb, ardUsb, ardChip, ardMegaHeader);
     electronicsGroup.add(ardGroup);
 
-    // E) Raspberry Pi 5 (8GB) + Active Cooler Fan & Heatsink (+38, Y, -5)
+    // Zone 4: Raspberry Pi 5 (8GB) + Active Cooler + 27W USB-C PD (X=+46, Z=-6)
     const piGroup = new THREE.Group();
-    piGroup.position.set(38, 1.3, -5);
-    const piPcb = new THREE.Mesh(new THREE.BoxGeometry(8.8, 0.38, 5.8), mats.chuteGreen);
+    piGroup.position.set(46, 1.6, -6);
+    const piPcb = new THREE.Mesh(new THREE.BoxGeometry(9.0, 0.4, 6.0), mats.chuteGreen);
     const piCooler = new THREE.Mesh(new THREE.BoxGeometry(5.6, 1.4, 4.2), mats.aluminumTrim);
     piCooler.position.set(-0.5, 0.9, 0);
-    const piFan = new THREE.Mesh(
-      new THREE.CylinderGeometry(1.5, 1.5, 0.3, 20),
-      mats.servoBody
-    );
+    const piFan = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.5, 0.3, 20), mats.servoBody);
     piFan.position.set(0.2, 1.65, 0);
     const piUsbPorts = new THREE.Mesh(new THREE.BoxGeometry(1.6, 1.5, 4.8), mats.aluminumTrim);
     piUsbPorts.position.set(3.8, 0.95, 0);
     piGroup.add(piPcb, piCooler, piFan, piUsbPorts);
     electronicsGroup.add(piGroup);
 
-    // F) Common GND Busbar (-6, Y, +18) + USB Serial Cable (Pi 5 <-> Mega 2560)
+    // Common GND & Power Busbar Terminal Strip (X=-12, Z=+20)
     const busGroup = new THREE.Group();
-    busGroup.position.set(-6, 1.4, 18);
-    const busBar = new THREE.Mesh(new THREE.BoxGeometry(14.0, 1.4, 2.4), mats.servoBody);
+    busGroup.position.set(-12, 1.4, 20);
+    const busBar = new THREE.Mesh(new THREE.BoxGeometry(18.0, 1.4, 2.6), mats.servoBody);
     busGroup.add(busBar);
-    for (let i = -5; i <= 5; i += 2) {
+    for (let i = -7; i <= 7; i += 2) {
       const screw = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.35, 0.6, 10), mats.brass);
       screw.position.set(i, 0.8, 0);
       busGroup.add(screw);
     }
     electronicsGroup.add(busGroup);
 
-    // USB Serial Link (Mega USB -> Pi 5 USB) + 22-pin CSI Ribbon (Pi 5 -> Side Camera)
+    // 3D Wiring Harnesses connecting all components cleanly!
     electronicsGroup.add(
-      makeWireCurve([[15, 1.8, 6.5], [22, 2.0, -1], [34, 1.8, -5]], 0.2, mats.wireSignal),
-      makeWireCurve([[36, 1.6, -2], [12, 3.0, 6], [-8.5, 10.2, 12.2]], 0.16, mats.wireOrange)
-    );
-
-    // F) 3D Color-Coded Wiring Harnesses connecting PSU -> Buck/L298N -> Motors & Servos!
-    // 12V Red Bus: PSU -> L298N & Buck Converter
-    electronicsGroup.add(
-      makeWireCurve([[-35, 2.5, 6], [-28, 1.8, 8], [-22, 1.6, 8]], 0.22, mats.wireRed),
-      makeWireCurve([[-35, 2.5, 7], [-12, 1.8, 14], [4, 1.8, 11]], 0.22, mats.wireRed),
-      // Common GND Black Bus
-      makeWireCurve([[-35, 2.2, 9], [-18, 1.6, 12], [-6, 1.6, 18], [24, 1.6, 11]], 0.22, mats.wireBlack),
-      // 12V Motor 1 Wires (L298N -> Motor 1 at X=-22, Z=18)
-      makeWireCurve([[1.5, 1.8, 8], [-12, 3.0, 18], [-22, 10.0, 20], [-22, 23.0, 22]], 0.18, mats.wireRed),
-      makeWireCurve([[1.5, 1.6, 9], [-12, 2.6, 19], [-22, 10.0, 21], [-22, 23.0, 23]], 0.18, mats.wireBlack),
-      // 12V Motor 2 Wires (L298N -> Motor 2 at X=+58, Z=20)
-      makeWireCurve([[6.5, 1.8, 8], [32, 2.4, 19], [58, 10.0, 20], [58, 22.6, 22]], 0.18, mats.wireRed),
-      makeWireCurve([[6.5, 1.6, 9], [32, 2.0, 20], [58, 10.0, 21], [58, 22.6, 23]], 0.18, mats.wireBlack),
-      // 5.5V Buck Orange Power -> Servos 1, 2, 3!
-      makeWireCurve([[-14, 1.6, 8], [-22, 2.0, -4], [-26, 10.0, -16], [-26, 22.0, -16]], 0.18, mats.wireOrange),
-      makeWireCurve([[-14, 1.6, 7], [-8, 2.0, -8], [-8, 10.0, -18], [-8, 22.0, -18]], 0.18, mats.wireOrange),
-      makeWireCurve([[-14, 1.6, 6], [28, 2.0, -10], [59, 10.0, -15], [59, 24.0, -15]], 0.18, mats.wireOrange),
-      // Arduino PWM Signal Wires (Cyan) -> L298N + Servos 1, 2, 3
-      makeWireCurve([[20, 1.8, 8], [12, 2.2, 8], [7, 2.0, 8]], 0.14, mats.wireSignal),
-      makeWireCurve([[24, 1.8, 5], [5, 2.4, -8], [-26, 10.0, -15], [-26, 22.0, -15]], 0.14, mats.wireSignal),
-      makeWireCurve([[24, 1.8, 5], [8, 2.2, -12], [-8, 10.0, -17], [-8, 22.0, -17]], 0.14, mats.wireSignal),
-      makeWireCurve([[24, 1.8, 5], [44, 2.2, -12], [59, 10.0, -14], [59, 24.0, -14]], 0.14, mats.wireSignal)
+      // AC 220V -> SMPS & E-STOP Loop
+      makeWireCurve([[-60, 2.5, -16], [-56, 2.5, 4], [-54, 3.0, 4]], 0.24, mats.wireBlack),
+      makeWireCurve([[-33, 3.0, 6], [-60, 3.0, 20], [-60, 9.8, 22]], 0.22, mats.wireRed),
+      // 12V Red Bus -> Buck & L298N & Turntable Driver
+      makeWireCurve([[-33, 2.8, 4], [-28, 1.8, 10], [-24, 1.6, 10]], 0.22, mats.wireRed),
+      makeWireCurve([[-33, 2.8, 5], [-12, 1.8, 15], [-4, 1.8, 13]], 0.22, mats.wireRed),
+      makeWireCurve([[-4, 1.8, 13], [10, 1.8, 13]], 0.2, mats.wireRed),
+      // Common GND Black Busbar uniting every board
+      makeWireCurve([[-33, 2.2, 8], [-18, 1.6, 20], [-4, 1.6, 20], [28, 1.6, 14], [46, 1.6, -2]], 0.2, mats.wireBlack),
+      // L298N -> Side-Mounted Motor 1 (X=-22.2, Z=+19) & Motor 2 (X=+58.8, Z=+19)
+      makeWireCurve([[-6.5, 1.8, 10], [-18, 2.8, 18], [-22.2, 10.0, 19], [-22.2, 23.0, 22]], 0.18, mats.wireRed),
+      makeWireCurve([[0, 1.8, 10], [32, 2.2, 19], [58.8, 10.0, 19], [58.8, 22.6, 22]], 0.18, mats.wireRed),
+      // Buck 5.5V Orange -> Servos 1, 2, 3
+      makeWireCurve([[-16, 1.6, 10], [-22, 2.2, -6], [-25, 10.0, -15.5], [-25, 22.0, -15.5]], 0.18, mats.wireOrange),
+      makeWireCurve([[-16, 1.6, 9], [-8.5, 2.2, -10], [-8.5, 10.0, -17.5], [-8.5, 22.0, -17.5]], 0.18, mats.wireOrange),
+      makeWireCurve([[-16, 1.6, 8], [32, 2.2, -12], [65, 10.0, 0], [65, 21.0, 0]], 0.18, mats.wireOrange),
+      // USB Serial (Mega <-> Pi 5) & CSI Ribbon (Pi 5 -> Side Camera)
+      makeWireCurve([[23, 1.9, 8.5], [34, 2.0, 0], [42, 1.9, -6]], 0.22, mats.wireSignal),
+      makeWireCurve([[44, 1.8, -3], [16, 3.0, 4], [-8.5, 10.2, 12.2]], 0.16, mats.wireOrange)
     );
 
     electronicsGroup.visible = false;
@@ -646,18 +649,20 @@
     scene.add(baseGroup);
 
     // =========================================================================
-    // 2. CONVEYOR BUILDER (Width = 25 cm, Belt = 23 cm, Height = 15 cm above Base)
+    // 2. CONVEYORS (SOLID SIDE PLATES + COAXIAL SIDE-MOUNTED MOTORS & SHELVES)
     // =========================================================================
+    const spinningParts = []; // { roller, shaft, coupler, motorShaft }
+
     function buildConveyor(opts) {
       const { length, topY, centerX, beltMat } = opts;
       const group = new THREE.Group();
       const baseTopY = 10.0;
       const bodyHeight = topY - baseTopY; // 15.0cm (Conv1) or 14.6cm (Conv2)
       const railHeight = 1.5;
-      const plateThickness = 0.5; // 5mm
-      const innerWidth = 24.0; // + 2*0.5cm = 25.0cm exact outer width!
-      const halfSpanZ = innerWidth / 2 + plateThickness / 2; // 12.25cm
-      const rollerRadius = 2.0; // Ø 4.0cm (1.25" PVC)
+      const plateThickness = 0.5;
+      const innerWidth = 24.0;
+      const halfSpanZ = innerWidth / 2 + plateThickness / 2; // 12.25cm (outer = 25.0cm!)
+      const rollerRadius = 2.0; // Ø 4.0cm
       const rollerY = topY - rollerRadius;
       const driveX = centerX + length / 2 - 3.2;
       const idlerX = centerX - length / 2 + 3.2;
@@ -678,14 +683,14 @@
       group.add(sideBack);
       registerExplode(sideBack, new THREE.Vector3(0, 0, -11));
 
-      // Lower Cross-Braces + Bottom M4 Mounting Flanges on Base
+      // Lower Mounting Flanges & Cross-Braces bolted to Base
       [-length * 0.3, length * 0.3].forEach((bx) => {
         const brace = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.5, innerWidth), mats.frame);
         brace.position.set(centerX + bx, baseTopY + 0.3, 0);
         group.add(brace);
       });
 
-      // End Tensioner Backing Plate at Idler End (holds M5 bolts)
+      // End Tensioner Backing Plate at Idler End
       const endPlate = new THREE.Mesh(
         new THREE.BoxGeometry(0.5, bodyHeight - 0.8, innerWidth),
         mats.frame
@@ -694,7 +699,7 @@
       group.add(endPlate);
       registerExplode(endPlate, new THREE.Vector3(-6, 0, 0));
 
-      // Support Bed (1mm under 23cm wide belt)
+      // Support Bed (1mm under belt)
       const bedLen = length - 8.0;
       const bedMesh = new THREE.Mesh(new THREE.BoxGeometry(bedLen, 0.5, 23.2), mats.supportBed);
       bedMesh.position.set(centerX, topY - 0.55, 0);
@@ -705,31 +710,35 @@
         const rGroup = new THREE.Group();
         rGroup.position.set(xPos, rollerY, 0);
 
-        // PVC Pipe 23.2 cm long!
-        const pvcGeo = new THREE.CylinderGeometry(rollerRadius, rollerRadius, 23.2, 32).rotateX(
-          Math.PI / 2
+        const spinGroup = new THREE.Group();
+        // PVC Pipe 23.2 cm
+        const pvcMesh = new THREE.Mesh(
+          new THREE.CylinderGeometry(rollerRadius, rollerRadius, 23.2, 32).rotateX(Math.PI / 2),
+          mats.pvc
         );
-        const pvcMesh = new THREE.Mesh(pvcGeo, mats.pvc);
         pvcMesh.castShadow = true;
-        rGroup.add(pvcMesh);
+        spinGroup.add(pvcMesh);
 
-        // Centering Discs flush at PVC ends
+        // Centering Discs
         const discGeo = new THREE.CylinderGeometry(1.74, 1.74, 0.5, 28).rotateX(Math.PI / 2);
         const discF = new THREE.Mesh(discGeo, mats.centeringDisc);
         discF.position.z = 11.45;
         const discB = new THREE.Mesh(discGeo, mats.centeringDisc);
         discB.position.z = -11.45;
-        rGroup.add(discF, discB);
-        registerExplode(discF, new THREE.Vector3(0, 0, 5));
-        registerExplode(discB, new THREE.Vector3(0, 0, -5));
+        spinGroup.add(discF, discB);
 
-        // 8mm Stainless Steel Shaft (29.0 cm long!)
-        const shaftGeo = new THREE.CylinderGeometry(0.4, 0.4, 29.0, 20).rotateX(Math.PI / 2);
-        const shaftMesh = new THREE.Mesh(shaftGeo, mats.steel);
-        rGroup.add(shaftMesh);
-        registerExplode(shaftMesh, new THREE.Vector3(0, 4.5, 0));
+        // 8mm Stainless Steel Shaft (29.0 cm -> protrudes +2.25cm past +Z side plate for coupler!)
+        const shaftLen = isIdler ? 26.2 : 29.0;
+        const shaftMesh = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.4, 0.4, shaftLen, 20).rotateX(Math.PI / 2),
+          mats.steel
+        );
+        if (!isIdler) shaftMesh.position.z = 1.4; // protrudes out on +Z drive side!
+        spinGroup.add(shaftMesh);
 
-        // 608ZZ Ball Bearings (22mm OD)
+        rGroup.add(spinGroup);
+
+        // 608ZZ Ball Bearings in side plates
         [halfSpanZ, -halfSpanZ].forEach((bz) => {
           const bGroup = new THREE.Group();
           bGroup.position.z = bz;
@@ -750,7 +759,7 @@
           registerExplode(bGroup, new THREE.Vector3(0, 0, bz > 0 ? 14 : -14));
         });
 
-        // M5 Tension Bolt + Nut on Idler End
+        // M5 Tension Bolt on Idler End
         if (isIdler) {
           [halfSpanZ - 0.6, -halfSpanZ + 0.6].forEach((tz) => {
             const bolt = new THREE.Group();
@@ -771,13 +780,13 @@
         }
 
         group.add(rGroup);
-        return { rGroup, baseX: xPos };
+        return { rGroup, spinGroup, baseX: xPos };
       }
 
       const driveRoller = makeRollerAssembly(driveX, false);
       const idlerRoller = makeRollerAssembly(idlerX, true);
 
-      // Matte Black Rubber Conveyor Belt (23.0 cm wide!)
+      // Conveyor Belt (23.0 cm wide)
       const beltGroup = new THREE.Group();
       const spanLen = driveX - idlerX;
       const topBelt = new THREE.Mesh(new THREE.BoxGeometry(spanLen, 0.22, 23.0), beltMat);
@@ -814,42 +823,71 @@
       group.add(beltGroup);
       registerExplode(beltGroup, new THREE.Vector3(0, 7.5, 0));
 
-      // External 12V DC Geared Motor (GB37-520) + L-Bracket + Coupler (+Z Side)
+      // =====================================================================
+      // COAXIAL SIDE-MOUNTED 12V GB37-520 MOTOR + L-BRACKET + COUPLER + SHELF
+      // Directly bolted to the side plate and coaxial with the 8mm Drive Shaft!
+      // =====================================================================
       const motorUnit = new THREE.Group();
       motorUnit.position.set(driveX, rollerY, halfSpanZ);
 
-      const coupler = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.74, 0.74, 2.3, 20).rotateX(Math.PI / 2),
+      // Rigid Side Acrylic Motor Support Shelf bolted to side plate & resting down to Base
+      const shelfH = rollerY - baseTopY - 2.15;
+      const sideShelfTop = new THREE.Mesh(new THREE.BoxGeometry(7.2, 0.5, 9.8), mats.frame);
+      sideShelfTop.position.set(0, -2.4, 5.15);
+      const sideShelfLeg = new THREE.Mesh(new THREE.BoxGeometry(7.2, shelfH, 0.5), mats.frame);
+      sideShelfLeg.position.set(0, -2.65 - shelfH / 2, 9.8);
+      motorUnit.add(sideShelfTop, sideShelfLeg);
+      registerExplode(sideShelfTop, new THREE.Vector3(0, 0, 14));
+      registerExplode(sideShelfLeg, new THREE.Vector3(0, 0, 14));
+
+      // Powder-coated Steel L-Bracket bolted cleanly onto the Side Shelf (M4) & Motor Face (M3)
+      const brkH = new THREE.Mesh(new THREE.BoxGeometry(4.4, 0.35, 3.8), mats.bracket);
+      brkH.position.set(0, -1.98, 5.9);
+      const brkV = new THREE.Mesh(new THREE.BoxGeometry(4.4, 4.4, 0.35), mats.bracket);
+      brkV.position.set(0, 0.05, 4.18);
+      motorUnit.add(brkH, brkV);
+      registerExplode(brkH, new THREE.Vector3(0, 0, 17));
+      registerExplode(brkV, new THREE.Vector3(0, 0, 17));
+
+      // Spinning Anodized Blue Aluminum Coupler (6mm <-> 8mm) + Allen Set Screws!
+      const couplerSpin = new THREE.Group();
+      couplerSpin.position.z = 2.4;
+      const couplerCyl = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.75, 0.75, 2.4, 20).rotateX(Math.PI / 2),
         mats.coupler
       );
-      coupler.position.z = 3.0;
-      motorUnit.add(coupler);
-      registerExplode(coupler, new THREE.Vector3(0, 0, 14.5));
+      const grub1 = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 1.65, 8), mats.servoBody);
+      grub1.position.z = -0.6;
+      const grub2 = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 1.65, 8), mats.servoBody);
+      grub2.position.z = 0.6;
+      couplerSpin.add(couplerCyl, grub1, grub2);
+      motorUnit.add(couplerSpin);
+      registerExplode(couplerSpin, new THREE.Vector3(0, 0, 14.5));
 
-      const brkV = new THREE.Mesh(new THREE.BoxGeometry(4.4, 4.6, 0.35), mats.bracket);
-      brkV.position.set(0, 0, 4.7);
-      const brkH = new THREE.Mesh(new THREE.BoxGeometry(4.4, 0.35, 3.8), mats.bracket);
-      brkH.position.set(0, -2.15, 2.9);
-      motorUnit.add(brkV, brkH);
-      registerExplode(brkV, new THREE.Vector3(0, 0, 17.5));
-      registerExplode(brkH, new THREE.Vector3(0, 0, 17.5));
-
+      // GB37-520 Eccentric Gearbox + Motor Cylinder + 6x M3 Face Screws + Brass Terminals
       const gearbox = new THREE.Mesh(
         new THREE.CylinderGeometry(1.85, 1.85, 2.6, 24).rotateX(Math.PI / 2),
         mats.motorGearbox
       );
-      gearbox.position.z = 6.2;
+      gearbox.position.z = 5.65;
+      // Visible 6mm motor output shaft connecting gearbox into coupler!
+      const motorOutShaft = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.3, 0.3, 1.8, 14).rotateX(Math.PI / 2),
+        mats.steel
+      );
+      motorOutShaft.position.z = 3.7;
       const motorCan = new THREE.Mesh(
         new THREE.CylinderGeometry(1.72, 1.72, 4.2, 24).rotateX(Math.PI / 2),
         mats.motorBody
       );
-      motorCan.position.z = 9.6;
+      motorCan.position.z = 9.05;
       const term1 = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.7, 0.6), mats.brass);
-      term1.position.set(0.7, 0, 11.8);
+      term1.position.set(0.7, 0, 11.25);
       const term2 = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.7, 0.6), mats.brass);
-      term2.position.set(-0.7, 0, 11.8);
-      motorUnit.add(gearbox, motorCan, term1, term2);
+      term2.position.set(-0.7, 0, 11.25);
+      motorUnit.add(gearbox, motorOutShaft, motorCan, term1, term2);
       registerExplode(gearbox, new THREE.Vector3(0, 0, 21));
+      registerExplode(motorOutShaft, new THREE.Vector3(0, 0, 21));
       registerExplode(motorCan, new THREE.Vector3(0, 0, 24));
       registerExplode(term1, new THREE.Vector3(0, 0, 24));
       registerExplode(term2, new THREE.Vector3(0, 0, 24));
@@ -857,30 +895,35 @@
       group.add(motorUnit);
       scene.add(group);
 
-      return { group, idlerRoller, driveRoller, topY };
+      return {
+        group,
+        idlerRoller,
+        driveRoller,
+        couplerSpin,
+        topY,
+      };
     }
 
     // Exact X positions inside 140 cm (-70 .. +70):
     // Conv 1: 50 cm (-69.0 .. -19.0, center = -44.0)
-    // Turntable Bay: 21 cm (-19.0 .. +2.0, center = -8.5, Ø20cm -> -18.5 .. +1.5)
-    // Conv 2: 60 cm (+2.0 .. +62.0, center = +32.0)
-    // Chutes Bay: +62.0 .. +70.0 + lateral Z (±12.5 .. ±26.5) inside 140×55 base!
+    // Turntable Bay: 21 cm (-19.0 .. +2.0, center = -8.5)
+    // Conv 2: 60 cm (+2.0 .. +62.0, center = +32.0) -> leaves +62..+70 & lateral ±Z for Center Servo 3 + Two Bins!
     const conv1 = buildConveyor({
       length: 50.0,
-      topY: 25.0, // 10.0 base + 15.0 conveyor!
+      topY: 25.0, // 10.0 base + 15.0 conveyor
       centerX: -44.0,
       beltMat: mats.belt1,
     });
 
     const conv2 = buildConveyor({
       length: 60.0,
-      topY: 24.6, // 10.0 base + 14.6 conveyor (-2mm step-down)!
+      topY: 24.6, // 10.0 base + 14.6 conveyor (-2mm)
       centerX: 32.0,
       beltMat: mats.belt2,
     });
 
     // =========================================================================
-    // 3. OVERHEAD CAMERA 1 ARCH ON CONVEYOR 1 (Width > 25cm, Height = 39cm)
+    // 3. OVERHEAD CAMERA 1 ARCH ON CONVEYOR 1 + IR DETECTION SENSOR
     // =========================================================================
     const cam1Arch = new THREE.Group();
     cam1Arch.position.set(-50.0, 10.0, 0);
@@ -901,7 +944,6 @@
       new THREE.MeshBasicMaterial({ color: 0x0ea5e9 })
     );
     c1Glass.position.set(0, 24.98, 0);
-
     const c1LedBar = new THREE.Mesh(
       new THREE.BoxGeometry(1.1, 0.35, 22.0),
       new THREE.MeshBasicMaterial({ color: 0xf8fafc })
@@ -912,23 +954,7 @@
     scene.add(cam1Arch);
     registerExplode(cam1Arch, new THREE.Vector3(0, 6, 0));
 
-    // =========================================================================
-    // 4. SLIP LIPS 1 & 2 (1.5mm Clear Bevelled Acrylic bridging 28mm dead zone)
-    // =========================================================================
-    const lipGeo = new THREE.BoxGeometry(4.4, 0.18, 21.5);
-    const lip1 = new THREE.Mesh(lipGeo, mats.slipLip);
-    lip1.position.set(-19.5, 24.95, 0);
-    lip1.rotation.z = -0.05;
-    scene.add(lip1);
-    registerExplode(lip1, new THREE.Vector3(0, 6, 0));
-
-    const lip2 = new THREE.Mesh(lipGeo, mats.slipLip);
-    lip2.position.set(2.8, 24.72, 0);
-    lip2.rotation.z = -0.05;
-    scene.add(lip2);
-    registerExplode(lip2, new THREE.Vector3(0, 6, 0));
-
-    // IR Detection Sensor (Team 2) at end of Conveyor 1 before Servo 1 Push Point!
+    // IR Sensor at Conveyor 1 push point
     const irSensorGroup = new THREE.Group();
     irSensorGroup.position.set(-25.0, 26.8, 12.6);
     const irPcb = new THREE.Mesh(new THREE.BoxGeometry(3.2, 1.4, 0.4), mats.pcbBlue);
@@ -949,7 +975,23 @@
     scene.add(irSensorGroup);
 
     // =========================================================================
-    // 5. TURNTABLE (Team 3: Ø 20 cm, H = 24.8 cm) + DUAL-CAMERA ARCH (C920 + Pi Cam 3)
+    // 4. SLIP LIPS 1 & 2 (1.5mm Clear Bevelled Acrylic bridging 28mm dead zone)
+    // =========================================================================
+    const lipGeo = new THREE.BoxGeometry(4.4, 0.18, 21.5);
+    const lip1 = new THREE.Mesh(lipGeo, mats.slipLip);
+    lip1.position.set(-19.5, 24.95, 0);
+    lip1.rotation.z = -0.05;
+    scene.add(lip1);
+    registerExplode(lip1, new THREE.Vector3(0, 6, 0));
+
+    const lip2 = new THREE.Mesh(lipGeo, mats.slipLip);
+    lip2.position.set(2.8, 24.72, 0);
+    lip2.rotation.z = -0.05;
+    scene.add(lip2);
+    registerExplode(lip2, new THREE.Vector3(0, 6, 0));
+
+    // =========================================================================
+    // 5. TURNTABLE (Team 3: Ø 20 cm, H = 24.8 cm) + DUAL-CAMERA ARCH
     // =========================================================================
     const turntableGroup = new THREE.Group();
     turntableGroup.position.set(-8.5, 10.0, 0);
@@ -959,14 +1001,13 @@
     const ttStem = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 2.0, 13.2, 24), mats.motorBody);
     ttStem.position.y = 8.0;
     const ttDisc = new THREE.Mesh(new THREE.CylinderGeometry(10.0, 10.0, 0.4, 48), mats.turntableDisc);
-    ttDisc.position.y = 14.6; // 10.0 + 14.6 + 0.2 = 24.8 cm!
+    ttDisc.position.y = 14.6;
     ttDisc.receiveShadow = true;
 
     const ttHub = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 1.6, 0.5, 24), mats.aluminumTrim);
     ttHub.position.y = 14.65;
     ttDisc.add(ttHub);
 
-    // Camera Arch over Turntable
     const ttPostF = new THREE.Mesh(new THREE.BoxGeometry(1.4, 29.0, 1.4), mats.frame);
     ttPostF.position.set(0, 14.5, 14.2);
     const ttPostB = new THREE.Mesh(new THREE.BoxGeometry(1.4, 29.0, 1.4), mats.frame);
@@ -974,7 +1015,7 @@
     const ttTopBar = new THREE.Mesh(new THREE.BoxGeometry(2.4, 1.2, 29.8), mats.frame);
     ttTopBar.position.set(0, 29.0, 0);
 
-    // Top Camera: Logitech C920 / C922 Pro HD (wide horizontal body + Zeiss ring)
+    // Logitech C920/C922 Top Camera
     const ttCamTop = new THREE.Mesh(new THREE.BoxGeometry(2.4, 1.8, 5.4), mats.servoBody);
     ttCamTop.position.set(0, 27.6, 0);
     const ttCamLens = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 0.85, 0.9, 20), mats.motorGearbox);
@@ -985,7 +1026,7 @@
     );
     ttCamBlueLed.position.set(1.25, 27.6, 0);
 
-    // Side/Angled Camera: Raspberry Pi Camera Module 3 (12MP IMX708) + 22-pin CSI Ribbon
+    // Pi Camera Module 3 Side Camera
     const ttCamSide = new THREE.Mesh(new THREE.BoxGeometry(2.6, 2.5, 0.6), mats.chuteGreen);
     ttCamSide.position.set(0, 19.5, 12.6);
     ttCamSide.rotation.x = 0.25;
@@ -1019,27 +1060,30 @@
     scene.add(turntableGroup);
 
     // =========================================================================
-    // 6. REALISTIC MG996R SERVOS (40x20mm Cutout Bracket + Ears + 25T Horn + PWM)
+    // 6. REALISTIC MG996R SERVOS (40x20mm Cutout Opening + 25T Horn)
+    //    - Servo 1 & 2: Pushers with 90-deg open/close sweep
+    //    - Servo 3: CENTERED right AFTER Conveyor 2 (Z=0, X=+64.5) swinging Left/Right!
     // =========================================================================
     function createAcrylicServoBracketGeo() {
       const s = new THREE.Shape();
-      s.moveTo(-3.2, -1.9);
-      s.lineTo(3.2, -1.9);
-      s.lineTo(3.2, 1.9);
-      s.lineTo(-3.2, 1.9);
+      s.moveTo(-3.6, -2.2);
+      s.lineTo(3.6, -2.2);
+      s.lineTo(3.6, 2.2);
+      s.lineTo(-3.6, 2.2);
       s.closePath();
+      // Exact crisp 40 x 20 mm opening cutout
       const cutout = new THREE.Path();
-      cutout.moveTo(-2.0, -1.0);
-      cutout.lineTo(2.0, -1.0);
-      cutout.lineTo(2.0, 1.0);
-      cutout.lineTo(-2.0, 1.0);
+      cutout.moveTo(-2.05, -1.05);
+      cutout.lineTo(2.05, -1.05);
+      cutout.lineTo(2.05, 1.05);
+      cutout.lineTo(-2.05, 1.05);
       cutout.closePath();
       s.holes.push(cutout);
       [
-        [-2.45, -0.5],
-        [-2.45, 0.5],
-        [2.45, -0.5],
-        [2.45, 0.5],
+        [-2.5, -0.5],
+        [-2.5, 0.5],
+        [2.5, -0.5],
+        [2.5, 0.5],
       ].forEach(([hx, hy]) => {
         const mh = new THREE.Path();
         mh.absarc(hx, hy, 0.16, 0, Math.PI * 2, true);
@@ -1058,17 +1102,17 @@
 
     const servoBracketGeo = createAcrylicServoBracketGeo();
 
-    function createServoAssembly(x, y, z, armLen, withFoam, riserH) {
+    function createServoAssembly(x, y, z, armLen, withFoam, riserH, isCenterDiverter) {
       const sGroup = new THREE.Group();
       sGroup.position.set(x, y, z);
 
       if (riserH > 0) {
-        const legL = new THREE.Mesh(new THREE.BoxGeometry(0.5, riserH, 3.8), mats.frame);
-        legL.position.set(-2.95, -riserH / 2 + 0.6, 0);
-        const legR = new THREE.Mesh(new THREE.BoxGeometry(0.5, riserH, 3.8), mats.frame);
-        legR.position.set(2.95, -riserH / 2 + 0.6, 0);
-        const legBack = new THREE.Mesh(new THREE.BoxGeometry(6.4, riserH, 0.5), mats.frame);
-        legBack.position.set(0, -riserH / 2 + 0.6, z < 0 ? -1.65 : 1.65);
+        const legL = new THREE.Mesh(new THREE.BoxGeometry(0.5, riserH, 4.4), mats.frame);
+        legL.position.set(-3.35, -riserH / 2 + 0.6, 0);
+        const legR = new THREE.Mesh(new THREE.BoxGeometry(0.5, riserH, 4.4), mats.frame);
+        legR.position.set(3.35, -riserH / 2 + 0.6, 0);
+        const legBack = new THREE.Mesh(new THREE.BoxGeometry(7.2, riserH, 0.5), mats.frame);
+        legBack.position.set(0, -riserH / 2 + 0.6, z < 0 ? -1.95 : 1.95);
         sGroup.add(legL, legR, legBack);
       }
 
@@ -1079,13 +1123,13 @@
 
       const bodyLower = new THREE.Mesh(new THREE.BoxGeometry(3.96, 2.2, 1.96), mats.servoBody);
       bodyLower.position.set(0, -0.1, 0);
-      const flangeEars = new THREE.Mesh(new THREE.BoxGeometry(5.35, 0.28, 1.96), mats.servoBody);
+      const flangeEars = new THREE.Mesh(new THREE.BoxGeometry(5.45, 0.28, 1.96), mats.servoBody);
       flangeEars.position.set(0, 1.02, 0);
       [
-        [-2.45, -0.5],
-        [-2.45, 0.5],
-        [2.45, -0.5],
-        [2.45, 0.5],
+        [-2.5, -0.5],
+        [-2.5, 0.5],
+        [2.5, -0.5],
+        [2.5, 0.5],
       ].forEach(([bx, bz]) => {
         const bolt = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.9, 8), mats.steel);
         bolt.position.set(bx, 0.95, bz);
@@ -1118,72 +1162,98 @@
       hornBlade.position.set(1.1, 0, 0);
       pivot.add(hub, centerScrew, hornBlade);
 
-      const arm = new THREE.Mesh(new THREE.BoxGeometry(armLen, 0.36, 1.05), mats.aluminumTrim);
-      arm.position.set(armLen / 2 + 0.3, 0.28, 0);
-      pivot.add(arm);
+      if (isCenterDiverter) {
+        // Central Tilting/Pivoting Diverter Flap centered right after Conveyor 2 exit (swings Left/Right!)
+        const flap = new THREE.Mesh(new THREE.BoxGeometry(12.5, 4.2, 0.45), mats.aluminumTrim);
+        flap.position.set(-5.8, 1.6, 0);
+        pivot.add(flap);
+      } else {
+        const arm = new THREE.Mesh(new THREE.BoxGeometry(armLen, 0.36, 1.05), mats.aluminumTrim);
+        arm.position.set(armLen / 2 + 0.3, 0.28, 0);
+        pivot.add(arm);
 
-      if (withFoam) {
-        const foam = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.68, 1.35), mats.foamTip);
-        foam.position.set(armLen - 0.6, 0.28, 0);
-        pivot.add(foam);
+        if (withFoam) {
+          const foam = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.68, 1.35), mats.foamTip);
+          foam.position.set(armLen - 0.6, 0.28, 0);
+          pivot.add(foam);
+        }
       }
 
       sGroup.add(pivot);
       scene.add(sGroup);
-      registerExplode(sGroup, new THREE.Vector3(0, 5.5, z > 0 ? 6 : -6));
+      registerExplode(sGroup, new THREE.Vector3(0, 5.5, z > 0 ? 6 : z < 0 ? -6 : 0));
       return { sGroup, pivot };
     }
 
-    // Servo 1: Last 8cm of Conveyor 1 (X=-25, Z=-15.5) sitting cleanly on base (Y=10 -> Y=24.5)
-    const servo1 = createServoAssembly(-25.0, 24.5, -15.5, 17.5, false, 13.0);
+    // Servo 1: Last 8cm of Conveyor 1 (X=-25, Z=-15.5)
+    const servo1 = createServoAssembly(-25.0, 24.5, -15.5, 17.5, false, 13.0, false);
     servo1.pivot.rotation.y = Math.PI;
 
-    // Servo 2 (ADDED): Beside Turntable on closed base (X=-8.5, Z=-17.5)
-    const servo2 = createServoAssembly(-8.5, 24.3, -17.5, 21.0, true, 12.8);
+    // Servo 2: Beside Turntable (X=-8.5, Z=-17.5)
+    const servo2 = createServoAssembly(-8.5, 24.3, -17.5, 21.0, true, 12.8, false);
     servo2.pivot.rotation.y = Math.PI;
 
-    // Servo 3 (Diverter Gate): End of Conveyor 2 (X=+59.5, Z=-14.5)
-    const servo3 = createServoAssembly(59.5, 26.2, -14.5, 17.5, false, 14.7);
-    servo3.pivot.rotation.y = -Math.PI / 2;
+    // Servo 3: CENTERED IN THE MIDDLE right AFTER Conveyor 2 (X=+64.5, Z=0, Y=20.0)!
+    // Swings Left (-Z Green Bin) or Right (+Z Red Bin)
+    const servo3 = createServoAssembly(65.5, 20.8, 0, 12.5, false, 9.3, true);
+    servo3.pivot.rotation.y = 0;
 
     // =========================================================================
-    // 7. GREEN & RED 3mm ACRYLIC CHUTES (Inside 140×55 cm Base, 24.6 -> 10.2 cm)
+    // 7. TWO COLLECTION BASES BELOW CONVEYOR 2 EXIT (قاعدتين تحت: سليم + منتهي)
     // =========================================================================
-    function buildChute(zSign, mat) {
-      const cGroup = new THREE.Group();
-      cGroup.position.set(60.5, 17.4, zSign * 17.5);
-      cGroup.rotation.z = -0.68;
-      cGroup.rotation.y = -zSign * 0.42;
+    function buildCollectionBase(zCenter, mat, accentHex) {
+      const binGroup = new THREE.Group();
+      binGroup.position.set(62.5, 10.0, zCenter);
 
-      const floor = new THREE.Mesh(new THREE.BoxGeometry(19.5, 0.35, 12.0), mat);
-      const wallL = new THREE.Mesh(new THREE.BoxGeometry(19.5, 2.2, 0.35), mat);
-      wallL.position.set(0, 1.1, 5.82);
-      const wallR = new THREE.Mesh(new THREE.BoxGeometry(19.5, 2.2, 0.35), mat);
-      wallR.position.set(0, 1.1, -5.82);
-      cGroup.add(floor, wallL, wallR);
+      // Base Tray Floor sitting flush on Y=10.0cm Base
+      const trayFloor = new THREE.Mesh(new THREE.BoxGeometry(13.5, 0.5, 14.0), mat);
+      trayFloor.position.y = 0.25;
+      // 4 Containment Walls forming a clean sorting bin/base
+      const wFront = new THREE.Mesh(new THREE.BoxGeometry(13.5, 4.2, 0.4), mat);
+      wFront.position.set(0, 2.3, 6.8);
+      const wBack = new THREE.Mesh(new THREE.BoxGeometry(13.5, 4.2, 0.4), mat);
+      wBack.position.set(0, 2.3, -6.8);
+      const wOuter = new THREE.Mesh(new THREE.BoxGeometry(0.4, 4.2, 13.6), mat);
+      wOuter.position.set(6.55, 2.3, 0);
+      const wInner = new THREE.Mesh(new THREE.BoxGeometry(0.4, 2.2, 13.6), mat);
+      wInner.position.set(-6.55, 1.3, 0);
 
-      scene.add(cGroup);
-      registerExplode(cGroup, new THREE.Vector3(6, 2.5, zSign * 5));
-      return cGroup;
+      // Sloped entry ramp guiding box smoothly from Conveyor 2 exit into the bin
+      const ramp = new THREE.Mesh(new THREE.BoxGeometry(7.0, 0.35, 11.5), mat);
+      ramp.position.set(-3.2, 7.6, zCenter > 0 ? -1.8 : 1.8);
+      ramp.rotation.z = -0.68;
+      ramp.rotation.y = zCenter > 0 ? -0.35 : 0.35;
+
+      // Glowing status rim strip
+      const rim = new THREE.Mesh(
+        new THREE.BoxGeometry(13.6, 0.35, 0.45),
+        new THREE.MeshBasicMaterial({ color: accentHex })
+      );
+      rim.position.set(0, 4.5, zCenter > 0 ? 6.8 : -6.8);
+
+      binGroup.add(trayFloor, wFront, wBack, wOuter, wInner, ramp, rim);
+      scene.add(binGroup);
+      registerExplode(binGroup, new THREE.Vector3(5, 2, zCenter > 0 ? 5 : -5));
+      return binGroup;
     }
 
-    buildChute(-1, mats.chuteGreen);
-    buildChute(1, mats.chuteRed);
+    buildCollectionBase(-18.5, mats.chuteGreen, 0x34d399); // Left Collection Base = Valid (Green)
+    buildCollectionBase(18.5, mats.chuteRed, 0xf87171); // Right Collection Base = Expired (Red)
 
     // =========================================================================
-    // 8. 3D METRIC DIMENSION CALLOUTS (Updated: 140x55, 50x25, 60x25, H=15cm)
+    // 8. 3D METRIC DIMENSION CALLOUTS
     // =========================================================================
     const labelsGroup = new THREE.Group();
-    const lConv1 = createCalloutSprite('السير 1: 50 × 25 سم', 'ارتفاع 15 سم فوق القاعدة (25.0 سم)');
+    const lConv1 = createCalloutSprite('السير 1: 50 × 25 سم', 'ارتفاع 15 سم • موتور مثبت بالجنب');
     lConv1.position.set(-44, 44, 0);
-    const lTT = createCalloutSprite('الصينية الدوارة: قطر 20 سم', 'ارتفاع 14.8 سم فوق القاعدة (فرق 2 مم)');
+    const lTT = createCalloutSprite('الصينية الدوارة: قطر 20 سم', 'ارتفاع 14.8 سم • كاميرتان 360°');
     lTT.position.set(-8.5, 45, 0);
-    const lConv2 = createCalloutSprite('السير 2: 60 × 25 سم', 'ارتفاع 14.6 سم فوق القاعدة (فرق 2 مم)');
+    const lConv2 = createCalloutSprite('السير 2: 60 × 25 سم', 'ارتفاع 14.6 سم • جوانب مصمتة');
     lConv2.position.set(32, 33.5, 0);
-    const lBase = createCalloutSprite('القاعدة المغلقة والكهرباء', '140 × 55 × ارتفاع 10.0 سم');
+    const lBase = createCalloutSprite('القاعدة والكهرباء والتهوية', '140 × 55 × 10 سم • مروحتان وعزل');
     lBase.position.set(0, 5.2, 31);
-    const lChute = createCalloutSprite('بوابة الفرز والزحاليق 3 مم', 'أخضر سليم / أحمر منتهي');
-    lChute.position.set(57, 31, 0);
+    const lChute = createCalloutSprite('سيرفو وسط + قاعدتا الفرز', 'سيرفو يمين/شمال ← قاعدتان تحت');
+    lChute.position.set(60, 31, 0);
 
     labelsGroup.add(lConv1, lTT, lConv2, lBase, lChute);
     scene.add(labelsGroup);
@@ -1207,12 +1277,12 @@
     }
 
     const PRESETS = {
-      iso: { pos: [16, 72, 134], target: [0, 17, 0] },
+      iso: { pos: [18, 72, 134], target: [0, 17, 0] },
       top: { pos: [0, 165, 0.1], target: [0, 16, 0] },
       side: { pos: [0, 22, 125], target: [0, 17, 0] },
       detailA: { pos: [-8, 36, 36], target: [-10, 24, 0] },
-      detailB: { pos: [-52, 32, 48], target: [-40, 20, 10] },
-      electronics: { pos: [0, 55, 78], target: [0, 4, 8] },
+      detailB: { pos: [-30, 34, 48], target: [-22, 22, 14] },
+      electronics: { pos: [0, 58, 78], target: [0, 4, 4] },
     };
 
     function applyCameraPreset(key) {
@@ -1232,7 +1302,7 @@
         mats.supportBed.color.setHex(0x614632);
       } else {
         mats.frame.color.setHex(0x151922);
-        mats.frame.roughness = 0.56;
+        mats.frame.roughness = 0.54;
         mats.frame.metalness = 0.14;
         mats.supportBed.color.setHex(0x1f2532);
       }
@@ -1272,13 +1342,12 @@
 
       let s1Angle = Math.PI;
       let s2Angle = Math.PI;
-      let s3Angle = -Math.PI / 2;
+      let s3Angle = 0;
       let ttAngle = 0;
       let belt1Moving = false;
       let belt2Moving = false;
 
       if (t < 2.8) {
-        // Stage 1: Travel along 50cm Conveyor 1 -> IR Sensor Detection at Push Point
         const p = Math.min(t / 2.2, 1);
         medBox.position.set(-64.0 + p * 39.0, 26.6, 0);
         medBox.rotation.set(0, 0, 0);
@@ -1286,10 +1355,9 @@
         irLedMat.color.setHex(p >= 0.92 ? 0xef4444 : 0x10b981);
         statusLabel =
           p < 0.92
-            ? '1/5: إدخال العلبة على السير 1 (50×25 سم • ارتفاع 15 سم)'
+            ? '1/5: إدخال العلبة على السير 1 (50×25 سم • الموتور يدير البكرة من الجنب)'
             : '2/5: حساس IR اكتشف العلبة وأوقف السير 1 أمام سيرفو الزق';
       } else if (t < 4.5) {
-        // Stage 2: Servo 1 sweeps across Slip Lip 1 onto Turntable (-2mm)
         irLedMat.color.setHex(0xef4444);
         const p = (t - 2.8) / 1.7;
         const push = Math.sin(Math.min(p * 1.35, 1) * Math.PI);
@@ -1299,7 +1367,6 @@
         medBox.rotation.set(0, 0, 0);
         statusLabel = '2/5: سيرفو 1 يدفع العلبة فوق شفة 1 نحو المنصة الدوارة (-2 مم)';
       } else if (t < 6.6) {
-        // Stage 3: Turntable rotates 360° under Dual Cameras (C920 + Pi Cam 3)
         irLedMat.color.setHex(0x10b981);
         const p = (t - 4.5) / 2.1;
         ttAngle = p * Math.PI * 2;
@@ -1307,7 +1374,6 @@
         medBox.rotation.set(0, ttAngle, 0);
         statusLabel = '3/5: فحص 360° (Logitech C920 + Pi Cam 3) + YOLOv8n & PaddleOCR';
       } else if (t < 8.2) {
-        // Stage 4: Servo 2 sweeps onto 60cm Conveyor 2 (-2mm)
         const p = (t - 6.6) / 1.6;
         const push = Math.sin(Math.min(p * 1.35, 1) * Math.PI);
         s2Angle = Math.PI - push * (Math.PI * 0.54);
@@ -1317,26 +1383,22 @@
         belt2Moving = true;
         statusLabel = '4/5: سيرفو 2 المُضاف يدفع العلبة فوق شفة 2 نحو السير 2 (-2 مم)';
       } else if (t < 10.6) {
-        // Stage 5a: Travel along 60cm Conveyor 2 (H=14.6cm above base)
         const p = (t - 8.2) / 2.4;
         belt2Moving = true;
         medBox.position.set(9.0 + p * 49.0, 26.2, 0);
-        const gateDir = state.nextIsExpired ? 0.55 : -0.55;
-        s3Angle = -Math.PI / 2 + gateDir;
+        s3Angle = state.nextIsExpired ? -0.62 : 0.62;
         statusLabel = state.nextIsExpired
-          ? '5/5: سيرفو 3 يفتح مسار اليمين (أحمر — منتهي الصلاحية)'
-          : '5/5: سيرفو 3 يفتح مسار اليسار (أخضر — سليم)';
+          ? '5/5: سيرفو الفرز الأوسط بعد السير يفتح لليمين (منتهي / ثقة < 70%)'
+          : '5/5: سيرفو الفرز الأوسط بعد السير يفتح لليسار (سليم)';
       } else {
-        // Stage 5b: Slide down corresponding chute onto 140x55cm Base
         const p = (t - 10.6) / 1.4;
         const zSign = state.nextIsExpired ? 1 : -1;
-        const gateDir = state.nextIsExpired ? 0.55 : -0.55;
-        s3Angle = -Math.PI / 2 + gateDir;
-        medBox.position.set(57.5 + p * 8.0, 26.2 - p * 12.0, zSign * (4.0 + p * 17.0));
-        medBox.rotation.set(0, -zSign * 0.42, -0.65);
+        s3Angle = state.nextIsExpired ? -0.62 : 0.62;
+        medBox.position.set(58.0 + p * 4.5, 26.2 - p * 14.2, zSign * (2.0 + p * 16.5));
+        medBox.rotation.set(0, -zSign * 0.35, -0.55);
         statusLabel = state.nextIsExpired
-          ? 'النتيجة: نزول العلبة في الزحليقة الحمراء على القاعدة (10 سم)'
-          : 'النتيجة: نزول العلبة في الزحليقة الخضراء على القاعدة (10 سم)';
+          ? 'النتيجة: سقوط العلبة في القاعدة الحمراء السفلية (منتهي الصلاحية)'
+          : 'النتيجة: سقوط العلبة في القاعدة الخضراء السفلية (سليم)';
       }
 
       servo1.pivot.rotation.y = s1Angle;
@@ -1344,8 +1406,23 @@
       servo3.pivot.rotation.y = s3Angle;
       ttDisc.rotation.y = ttAngle;
 
-      if (belt1Moving && state.playing) mats.belt1.map.offset.x -= dt * 0.65;
-      if (belt2Moving && state.playing) mats.belt2.map.offset.x -= dt * 0.65;
+      if (belt1Moving && state.playing) {
+        mats.belt1.map.offset.x -= dt * 0.65;
+        conv1.driveRoller.spinGroup.rotation.z -= dt * 2.5;
+        conv1.idlerRoller.spinGroup.rotation.z -= dt * 2.5;
+        conv1.couplerSpin.rotation.z -= dt * 2.5;
+      }
+      if (belt2Moving && state.playing) {
+        mats.belt2.map.offset.x -= dt * 0.65;
+        conv2.driveRoller.spinGroup.rotation.z -= dt * 2.5;
+        conv2.idlerRoller.spinGroup.rotation.z -= dt * 2.5;
+        conv2.couplerSpin.rotation.z -= dt * 2.5;
+      }
+
+      // Spin cooling fans continuously inside base!
+      for (let i = 0; i < fanSpinners.length; i++) {
+        fanSpinners[i].rotation.z += dt * 7.5;
+      }
 
       if (uiHooks && typeof uiHooks.onStatus === 'function') {
         uiHooks.onStatus(statusLabel);
@@ -1408,10 +1485,10 @@
         state.showBaseInterior = !!flag;
         electronicsGroup.visible = state.showBaseInterior;
         mats.baseShell.transparent = state.showBaseInterior;
-        mats.baseShell.opacity = state.showBaseInterior ? 0.16 : 1;
+        mats.baseShell.opacity = state.showBaseInterior ? 0.14 : 1;
         mats.baseShell.needsUpdate = true;
         mats.baseTopDeck.transparent = state.showBaseInterior;
-        mats.baseTopDeck.opacity = state.showBaseInterior ? 0.14 : 1;
+        mats.baseTopDeck.opacity = state.showBaseInterior ? 0.12 : 1;
         mats.baseTopDeck.needsUpdate = true;
       },
       setMaterial(mode) {
