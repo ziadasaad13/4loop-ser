@@ -149,7 +149,7 @@
   const BLUEPRINTS = {
     top: {
       caption:
-        'المسقط الأفقي الكامل (140 × 55 سم): يوضح السير 1 (50 × 25 سم) وكاميرا المسح 1، الصينية الدوارة (Ø 20 سم)، السير 2 (60 × 25 سم)، سيرفو 1 و2 و3، والزحاليق داخل القاعدة.',
+        'المسقط الأفقي الكامل (140 × 55 سم): يوضح السير 1 (50 × 25 سم) وحساس IR، الصينية البيضاء الدوارة (Ø 20 سم) وعليها الكاميرتان، السير 2 (60 × 25 سم)، سيرفو الفرز الأوسط وقاعدتي التجميع، والمواتير المثبتة بالجنب.',
       svg: `
         <svg viewBox="0 0 920 350" direction="ltr" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="المسقط الأفقي الكامل 140 في 55 سم">
           <defs>
@@ -162,36 +162,34 @@
           <!-- Outer Base 140 x 55 cm -->
           <rect x="45" y="42" width="830" height="265" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="6 4"/>
           <text x="460" y="28" fill="#7dd3fc" font-size="13" text-anchor="middle" font-family="monospace">CLOSED BASE = 140 cm × 55 cm  |  HEIGHT = 10.0 cm</text>
-          <!-- Conveyor 1 (50x25cm) + Overhead Camera 1 -->
+          <!-- Conveyor 1 (50x25cm) + IR Sensor (BOTH Cameras are on the Turntable!) -->
           <rect x="60" y="102" width="270" height="145" rx="4" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
           <rect x="70" y="112" width="250" height="125" fill="#0f172a" stroke="#475569"/>
-          <rect x="115" y="90" width="28" height="169" rx="3" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4 3"/>
-          <circle cx="129" cy="174" r="10" fill="#0284c7" stroke="#bae6fd" stroke-width="1.5"/>
-          <text x="129" y="80" fill="#7dd3fc" font-size="10" font-weight="bold" text-anchor="middle">Camera 1 (Scan)</text>
-          <text x="225" y="168" fill="#f8fafc" font-size="12" font-weight="bold" text-anchor="middle">CONV 1 (50 × 25 cm)</text>
-          <text x="225" y="188" fill="#38bdf8" font-size="10.5" text-anchor="middle">Belt 23 cm | +15.0 cm Base (25.0 cm)</text>
-          <!-- Motor 1 Coaxial Side Shelf + Coupler -->
-          <rect x="292" y="253" width="34" height="44" rx="4" fill="#475569" stroke="#cbd5e1"/>
-          <rect x="303" y="246" width="12" height="9" fill="#3b82f6"/>
-          <text x="309" y="308" fill="#94a3b8" font-size="9.5" text-anchor="middle">Motor 1 (Coaxial)</text>
+          <text x="195" y="168" fill="#f8fafc" font-size="12" font-weight="bold" text-anchor="middle">CONV 1 (50 × 25 cm)</text>
+          <text x="195" y="188" fill="#38bdf8" font-size="10.5" text-anchor="middle">Belt 23 cm | +15.0 cm Base (25.0 cm)</text>
+          <!-- Motor 1 Tucked Flush on Side Plate with Pulley -->
+          <rect x="268" y="253" width="50" height="26" rx="4" fill="#475569" stroke="#cbd5e1"/>
+          <circle cx="309" cy="266" r="6" fill="#2563eb"/>
+          <text x="293" y="294" fill="#cbd5e1" font-size="9.5" text-anchor="middle">Motor 1 + Pulley (Side)</text>
           <!-- E-STOP + IR Sensor -->
           <circle cx="72" cy="278" r="14" fill="#dc2626" stroke="#facc15" stroke-width="3"/>
           <text x="72" y="303" fill="#fca5a5" font-size="9.5" font-weight="bold" text-anchor="middle">E-STOP</text>
-          <rect x="315" y="250" width="12" height="8" fill="#2563eb"/>
-          <text x="321" y="244" fill="#93c5fd" font-size="9" text-anchor="middle">IR</text>
+          <rect x="315" y="248" width="12" height="8" fill="#2563eb"/>
+          <text x="321" y="242" fill="#93c5fd" font-size="9" text-anchor="middle">IR</text>
           <!-- Servo 1 -->
           <rect x="260" y="64" width="52" height="28" rx="4" fill="#dc2626"/>
           <text x="286" y="82" fill="#fff" font-size="10" font-weight="bold" text-anchor="middle">Servo 1</text>
           <!-- Slip Lip 1 -->
           <rect x="332" y="122" width="20" height="105" fill="rgba(56,189,248,0.28)" stroke="#38bdf8" stroke-width="1.5"/>
           <text x="342" y="102" fill="#bae6fd" font-size="10" text-anchor="middle">Lip 1</text>
-          <!-- Turntable (Ø 20cm) -->
-          <circle cx="412" cy="174" r="56" fill="rgba(148,163,184,0.18)" stroke="#38bdf8" stroke-width="2"/>
-          <text x="412" y="170" fill="#f8fafc" font-size="11.5" font-weight="bold" text-anchor="middle">TURNTABLE (Team 3)</text>
-          <text x="412" y="188" fill="#7dd3fc" font-size="10.5" text-anchor="middle">Ø 20 cm | +14.8 cm (24.8 cm)</text>
+          <!-- OPAQUE WHITE Turntable (Ø 20cm) holding BOTH C920 & Pi Cam 3 -->
+          <circle cx="412" cy="174" r="56" fill="#f8fafc" stroke="#38bdf8" stroke-width="2.5"/>
+          <text x="412" y="166" fill="#0f172a" font-size="11.5" font-weight="bold" text-anchor="middle">WHITE TURNTABLE</text>
+          <text x="412" y="183" fill="#0284c7" font-size="10" font-weight="bold" text-anchor="middle">Ø20 cm | Top C920 + Side Pi Cam 3</text>
+          <rect x="394" y="228" width="36" height="11" rx="2" fill="#10b981"/>
           <!-- Servo 2 (ADDED) -->
-          <rect x="381" y="242" width="62" height="28" rx="4" fill="#e11d48" stroke="#fda4af" stroke-width="1.5"/>
-          <text x="412" y="260" fill="#fff" font-size="10" font-weight="bold" text-anchor="middle">Servo 2 (ADDED)</text>
+          <rect x="381" y="246" width="62" height="26" rx="4" fill="#e11d48" stroke="#fda4af" stroke-width="1.5"/>
+          <text x="412" y="263" fill="#fff" font-size="10" font-weight="bold" text-anchor="middle">Servo 2 (ADDED)</text>
           <!-- Slip Lip 2 -->
           <rect x="470" y="122" width="20" height="105" fill="rgba(56,189,248,0.28)" stroke="#38bdf8" stroke-width="1.5"/>
           <text x="480" y="102" fill="#bae6fd" font-size="10" text-anchor="middle">Lip 2</text>
@@ -200,10 +198,10 @@
           <rect x="502" y="112" width="282" height="125" fill="#0f172a" stroke="#475569"/>
           <text x="643" y="168" fill="#f8fafc" font-size="12" font-weight="bold" text-anchor="middle">CONV 2 (60 × 25 cm)</text>
           <text x="643" y="188" fill="#34d399" font-size="10.5" text-anchor="middle">Belt 23 cm | +14.6 cm Base (24.6 cm)</text>
-          <!-- Motor 2 Coaxial Side Shelf -->
-          <rect x="748" y="253" width="34" height="44" rx="4" fill="#475569" stroke="#cbd5e1"/>
-          <rect x="759" y="246" width="12" height="9" fill="#3b82f6"/>
-          <text x="765" y="308" fill="#94a3b8" font-size="9.5" text-anchor="middle">Motor 2 (Coaxial)</text>
+          <!-- Motor 2 Tucked Flush on Side Plate -->
+          <rect x="724" y="253" width="50" height="26" rx="4" fill="#475569" stroke="#cbd5e1"/>
+          <circle cx="765" cy="266" r="6" fill="#2563eb"/>
+          <text x="749" y="294" fill="#cbd5e1" font-size="9.5" text-anchor="middle">Motor 2 + Pulley (Side)</text>
           <!-- CENTER Servo 3 AFTER Conv 2 + TWO COLLECTION BASES BELOW -->
           <rect x="810" y="160" width="28" height="28" rx="4" fill="#f59e0b"/>
           <line x1="810" y1="174" x2="788" y2="150" stroke="#fcd34d" stroke-width="4" stroke-linecap="round"/>
@@ -216,7 +214,7 @@
     },
     side: {
       caption:
-        'المسقط الجانبي — نظام السلم الناعم بارتفاع السير 15 سم: القاعدة المغلقة والكهرباء (10.0 سم) ← السير 1 (+15.0 سم = 25.0 سم) ← الصينية (+14.8 سم = 24.8 سم) ← السير 2 (+14.6 سم = 24.6 سم).',
+        'المسقط الجانبي — نظام السلم الناعم بارتفاع السير 15 سم: القاعدة المغلقة والكهرباء (10.0 سم) ← السير 1 (+15.0 سم = 25.0 سم) ← الصينية البيضاء وعليها الكاميرتان (+14.8 سم = 24.8 سم) ← السير 2 (+14.6 سم = 24.6 سم).',
       svg: `
         <svg viewBox="0 0 920 320" direction="ltr" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="المسقط الجانبي ونظام السلم الناعم">
           <rect width="920" height="320" fill="#09101d"/>
@@ -224,21 +222,23 @@
           <text x="860" y="299" fill="#94a3b8" font-size="11" text-anchor="end">Table Surface (0.0 cm)</text>
           <!-- Lower Base H=10.0 cm (140x55) -->
           <rect x="55" y="210" width="810" height="70" fill="#131e33" stroke="#38bdf8" stroke-width="1.5"/>
-          <text x="460" y="250" fill="#bae6fd" font-size="13" font-weight="bold" text-anchor="middle">ENCLOSED BASE &amp; ELECTRONICS (140 × 55 × 10.0 cm) — 12V PSU • Buck 5A • L298N • Arduino</text>
-          <!-- Conveyor 1 H=15.0 cm above base (25.0 cm total) -->
+          <text x="460" y="250" fill="#bae6fd" font-size="13" font-weight="bold" text-anchor="middle">ENCLOSED BASE &amp; ELECTRONICS (140 × 55 × 10.0 cm) — SMPS • Buck • L298N • Mega 2560 • Pi 5</text>
+          <!-- Conveyor 1 H=15.0 cm above base (NO Camera on Conv 1!) -->
           <rect x="68" y="102" width="250" height="108" fill="#1e293b" stroke="#cbd5e1" stroke-width="2"/>
           <rect x="68" y="90" width="250" height="12" fill="none" stroke="#38bdf8" stroke-dasharray="4 3"/>
-          <rect x="122" y="34" width="34" height="18" rx="3" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
-          <line x1="139" y1="52" x2="139" y2="102" stroke="#38bdf8" stroke-dasharray="3 3"/>
-          <text x="139" y="25" fill="#bae6fd" font-size="10" font-weight="bold" text-anchor="middle">Camera 1</text>
-          <text x="205" y="75" fill="#7dd3fc" font-size="12" font-weight="bold" text-anchor="middle">Conv 1: 25.0 cm (+15.0 cm)</text>
-          <text x="193" y="158" fill="#cbd5e1" font-size="11" text-anchor="middle">50 × 25 cm | Rail +1.5 cm</text>
+          <rect x="292" y="88" width="14" height="10" fill="#2563eb"/>
+          <text x="299" y="79" fill="#93c5fd" font-size="9.5" font-weight="bold" text-anchor="middle">IR</text>
+          <text x="193" y="75" fill="#7dd3fc" font-size="12" font-weight="bold" text-anchor="middle">Conv 1: 25.0 cm (+15.0 cm)</text>
+          <text x="193" y="158" fill="#cbd5e1" font-size="11" text-anchor="middle">50 × 25 cm | Solid Side</text>
           <!-- Slip Lip 1 -->
           <line x1="318" y1="102" x2="344" y2="108" stroke="#38bdf8" stroke-width="3"/>
-          <!-- Turntable H=14.8 cm above base (24.8 cm total) -->
-          <rect x="345" y="107" width="122" height="8" fill="#94a3b8" stroke="#38bdf8" stroke-width="1.5"/>
-          <rect x="396" y="115" width="18" height="95" fill="#475569"/>
-          <text x="406" y="75" fill="#fde047" font-size="12" font-weight="bold" text-anchor="middle">Turntable: 24.8 cm (-2 mm)</text>
+          <!-- OPAQUE WHITE Turntable H=14.8 cm + BOTH CAMERAS ON TURNTABLE ARCH! -->
+          <rect x="345" y="107" width="122" height="9" fill="#f8fafc" stroke="#38bdf8" stroke-width="1.5"/>
+          <rect x="396" y="116" width="18" height="94" fill="#475569"/>
+          <rect x="382" y="34" width="48" height="18" rx="3" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+          <text x="406" y="25" fill="#bae6fd" font-size="9.5" font-weight="bold" text-anchor="middle">Top C920 + Side Pi Cam 3</text>
+          <line x1="406" y1="52" x2="406" y2="107" stroke="#38bdf8" stroke-dasharray="3 3"/>
+          <text x="406" y="72" fill="#fde047" font-size="11.5" font-weight="bold" text-anchor="middle">White Turntable: 24.8 cm</text>
           <!-- Slip Lip 2 -->
           <line x1="467" y1="107" x2="493" y2="112" stroke="#38bdf8" stroke-width="3"/>
           <!-- Conveyor 2 H=14.6 cm above base (24.6 cm total) -->
@@ -771,7 +771,7 @@
       });
     });
   }
-  // ---------- 10. Electronics & Wiring Diagram Rendering ----------
+  // ---------- 10. Electronics & Pin-by-Pin Wiring Encyclopedia Rendering ----------
   const elecGrid = document.getElementById('electronics-grid');
   if (elecGrid && DATA.electricalParts) {
     elecGrid.innerHTML = DATA.electricalParts
@@ -785,6 +785,22 @@
         <div style="font-size:0.82rem;font-weight:700;color:var(--accent-primary);margin-bottom:6px;" class="ltr-inline">${ep.spec}</div>
         <p style="margin:0 0 8px;"><strong>الوظيفة:</strong> ${ep.role}</p>
         <p style="margin:0;font-size:0.86rem;color:var(--text-secondary);"><strong>التوصيل:</strong> ${ep.wiring}</p>
+      </article>`
+      )
+      .join('');
+  }
+
+  const wiringDetailEl = document.getElementById('wiring-details-grid');
+  if (wiringDetailEl && DATA.wiringDetails) {
+    wiringDetailEl.innerHTML = DATA.wiringDetails
+      .map(
+        (wd) => `
+      <article class="info-card">
+        <h3 style="margin:0 0 8px;color:var(--accent-primary-hover);font-size:1.04rem;">${wd.name}</h3>
+        <p style="margin:0 0 6px;font-size:0.88rem;"><strong>الشكل والمقاس:</strong> ${wd.shape}</p>
+        <p style="margin:0 0 6px;font-size:0.86rem;" class="ltr-inline"><strong>الأطراف:</strong> ${wd.pinout}</p>
+        <p style="margin:0 0 6px;font-size:0.89rem;"><strong>طريقة التوصيل بالتفصيل:</strong> ${wd.wiring}</p>
+        <p style="margin:0;font-size:0.85rem;color:var(--text-secondary);"><strong>التثبيت في القاعدة:</strong> ${wd.mounting}</p>
       </article>`
       )
       .join('');

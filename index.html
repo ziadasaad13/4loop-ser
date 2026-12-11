@@ -656,6 +656,74 @@
               طريقة التثبيت العملية: ثبّت جميع البوردات على فواصل نحاسية (Brass Standoffs 10 مم) لمنع التلامس الكهربائي والسماح بمرور الهواء تحتها. ضع حاجز العزل الأكريليك عند X=87 سم، ومروحة سحب 80 مم على الجنب الأيسر أمام الـ 12V 20A SMPS، ومروحة طرد 80 مم على الجنب الأيمن خلف الـ Raspberry Pi 5.
             </p>
           </div>
+
+          <h3 style="margin: 28px 0 12px; font-size: 1.25rem">
+            توصيلات كل مكون لوحده بدقة التفصيل (بنّة ببنّة + الشكل والتثبيت)
+          </h3>
+          <div id="wiring-details-grid" class="why-grid" style="margin-bottom: 24px"></div>
+
+          <div class="specs-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>المكون / الطرف المصدر</th>
+                  <th>يتصل بـ (الهدف)</th>
+                  <th>لون السلك ومقاسه</th>
+                  <th>الجهد والوظيفة الدقيقة</th>
+                </tr>
+              </thead>
+              <tbody class="tabular-nums">
+                <tr>
+                  <td><strong>فيشة AC 220V (L / N)</strong></td>
+                  <td>الفيوز 10A ← مفتاح الباور ← 12V 20A SMPS (L / N)</td>
+                  <td>بني / أزرق (1.5 مم)</td>
+                  <td>تغذية الدخل الرئيسية 220V AC للباور سبلاي</td>
+                </tr>
+                <tr>
+                  <td><strong>SMPS (+V 12V) → E-STOP (NC)</strong></td>
+                  <td>L298N (12V IN) + Buck (IN+) + LED 5000K</td>
+                  <td>أحمر (1.5 مم)</td>
+                  <td>12V DC عالية الأمبير (يفصلها E-STOP فوراً عند الطوارئ)</td>
+                </tr>
+                <tr>
+                  <td><strong>Buck Converter OUT+ (5.5V)</strong></td>
+                  <td>أطراف الطاقة الحمراء للـ 3 سيرفوهات MG996R</td>
+                  <td>برتقالي/أحمر (1.0 مم)</td>
+                  <td>5.5V–6.0V بقدرة 5A (تغذية معزولة عن الأردوينو)</td>
+                </tr>
+                <tr>
+                  <td><strong>Common GND Busbar</strong></td>
+                  <td>SMPS (-V) + Buck (OUT-) + L298N + Mega GND + Pi 5</td>
+                  <td>أسود (1.5 مم)</td>
+                  <td>أرضي مشترك موحّد لمنع تذبذب إشارات PWM</td>
+                </tr>
+                <tr>
+                  <td><strong>L298N (OUT1/2 &amp; OUT3/4)</strong></td>
+                  <td>موتور السير 1 (GB37-520) + موتور السير 2</td>
+                  <td>أحمر / أسود (1.0 مم)</td>
+                  <td>12V PWM للتحكم في السرعة والاتجاه أمام/خلف</td>
+                </tr>
+                <tr>
+                  <td><strong>Arduino Mega (D9, D10, D11)</strong></td>
+                  <td>الطرف البرتقالي (Signal) لسيرفو 1 و2 و3</td>
+                  <td>برتقالي/أصفر (Jumper)</td>
+                  <td>إشارة PWM دقيقة لفتح وإغلاق الأذرع</td>
+                </tr>
+                <tr>
+                  <td><strong>Arduino Mega (D2, D5, D6, D22..29)</strong></td>
+                  <td>حساس IR (D2) + L298N (ENA/B, IN1..4) + TT Driver</td>
+                  <td>ملون (Signal Jumpers)</td>
+                  <td>قراءة الحساس + تشغيل وإيقاف السيور والصينية</td>
+                </tr>
+                <tr>
+                  <td><strong>Raspberry Pi 5 (8GB)</strong></td>
+                  <td>Pi Cam 3 (CSI 22-pin) + Logitech C920 (USB 3) + Mega (USB)</td>
+                  <td>كابل شريطي + USB</td>
+                  <td>تغذية Pi 5 مستقلة 5V/5A USB-C PD (27W)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </section>
 
